@@ -1,0 +1,4122 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ADITYA-X1 is an educational rocket mission by UNIZS Private Limited, supporting student aerospace, STEM education and practical engineering learning.">
+  <title>ADITYA-X1 Educational Rocket Mission | UNIZS Private Limited</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-black': '#101014',
+        'deep-charcoal': '#25201D',
+        'rocket-orange': '#F47724',
+        'warm-amber': '#F4C16B',
+        'primary-text': '#FFFFFF',
+        'secondary-text': '#B8B8B8',
+        'primary': '#F47724',
+        'on-primary': '#101014',
+        'primary-container': '#542100',
+        'on-primary-container': '#FFDBCA',
+        'secondary': '#F4C16B',
+        'on-secondary': '#101014',
+        'secondary-container': '#3B2E27',
+        'on-secondary-container': '#F4C16B',
+        'background': '#101014',
+        'on-background': '#FFFFFF',
+        'surface': '#101014',
+        'surface-container-low': '#181617',
+        'surface-container': '#25201D',
+        'surface-container-high': '#312A26',
+        'surface-container-highest': '#3E3530',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#B8B8B8',
+        'outline': '#8B7E77',
+        'outline-variant': '#3E3530',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'success': '#6DD58C',
+        'on-success': '#0A3818',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    #hero {
+      min-height: calc(100vh - 5rem);
+      min-height: calc(100svh - 5rem);
+    }
+
+    #hero .hero-background {
+      transform-origin: center;
+      animation: hero-background-zoom 28s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    #hero .hero-overlay {
+      background:
+        radial-gradient(ellipse at 74% 52%, rgba(244, 119, 36, .12) 0%, transparent 42%),
+        linear-gradient(90deg, rgba(16, 16, 20, 1) 0%, rgba(16, 16, 20, 1) 52%, rgba(16, 16, 20, .62) 68%, rgba(16, 16, 20, .22) 100%),
+        linear-gradient(180deg, rgba(16, 16, 20, .18) 0%, rgba(16, 16, 20, .08) 48%, rgba(16, 16, 20, .9) 100%);
+    }
+
+    #hero .hero-reveal {
+      opacity: 0;
+      animation: hero-fade-up 760ms cubic-bezier(.2, 0, 0, 1) both;
+    }
+
+    #hero .hero-reveal-delay-1 { animation-delay: 90ms; }
+    #hero .hero-reveal-delay-2 { animation-delay: 170ms; }
+    #hero .hero-reveal-delay-3 { animation-delay: 250ms; }
+    #hero .hero-reveal-delay-4 { animation-delay: 330ms; }
+    #hero .hero-reveal-delay-5 { animation-delay: 410ms; }
+    #hero .hero-reveal-delay-6 { animation-delay: 490ms; }
+
+    #hero .hero-scroll-chevron {
+      animation: hero-scroll-cue 1.8s ease-in-out infinite;
+    }
+
+    @keyframes hero-background-zoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.045); }
+    }
+
+    @keyframes hero-fade-up {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes hero-scroll-cue {
+      0%, 100% { transform: translateY(0); opacity: .7; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #hero .hero-background,
+      #hero .hero-reveal,
+      #hero .hero-scroll-chevron {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+        will-change: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #hero .hero-background {
+        object-position: 68% center;
+      }
+    }
+
+    #overview {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 10% 68%, rgba(244, 119, 36, .12), transparent 34%),
+        radial-gradient(ellipse at 92% 10%, rgba(31, 65, 98, .2), transparent 40%),
+        #060a11;
+    }
+
+    #overview::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px);
+      background-size: 76px 76px;
+      content: "";
+      mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .4) 72%, transparent 100%);
+    }
+
+    #overview .overview-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    #overview .overview-kicker::before,
+    #overview .overview-kicker::after {
+      display: inline-block;
+      width: clamp(24px, 6vw, 72px);
+      height: 1px;
+      background: #f47724;
+      box-shadow: 0 0 10px rgba(244, 119, 36, .42);
+      content: "";
+      vertical-align: middle;
+    }
+
+    #overview .overview-kicker::before {
+      margin-right: 12px;
+    }
+
+    #overview .overview-kicker::after {
+      margin-left: 12px;
+    }
+
+    #overview .overview-heading {
+      font-size: clamp(2.5rem, 6.3vw, 5.25rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+
+    #overview .overview-heading-accent {
+      color: #f47724;
+      text-shadow: 0 0 22px rgba(244, 119, 36, .18);
+    }
+
+    #overview .overview-main {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, .95fr) minmax(0, 1.7fr);
+      align-items: stretch;
+      gap: clamp(20px, 2.4vw, 36px);
+    }
+
+    #overview .overview-visual {
+      position: relative;
+      min-height: 330px;
+      overflow: hidden;
+      background: #090e16;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+    }
+
+    #overview .overview-visual::after {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 10, 17, .02) 28%, rgba(6, 10, 17, .76) 100%),
+        linear-gradient(0deg, rgba(6, 10, 17, .95) 0%, transparent 42%, rgba(6, 10, 17, .16) 100%);
+      content: "";
+    }
+
+    #overview .overview-visual-image {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 205%;
+      max-width: none;
+      height: 100%;
+      min-height: 330px;
+      object-fit: cover;
+      object-position: right center;
+      opacity: .84;
+    }
+
+    #overview .overview-visual-label {
+      position: absolute;
+      z-index: 1;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(244, 119, 36, .55);
+      color: rgba(255, 255, 255, .76);
+      font: 500 9px/1.5 "Spline Sans Mono", monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    #overview .overview-intro {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: clamp(14px, 1.6vw, 24px);
+      border-left: 1px solid rgba(244, 119, 36, .72);
+    }
+
+    #overview .overview-objectives {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    #overview .overview-objectives-label {
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+    }
+
+    #overview .overview-objective {
+      position: relative;
+      min-height: 154px;
+      padding: 18px;
+      border: 1px solid rgba(244, 119, 36, .34);
+      background: rgba(7, 11, 17, .78);
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    #overview .overview-objective:hover {
+      border-color: #f47724;
+      background-color: rgba(27, 16, 11, .88);
+      translate: 0 -2px;
+    }
+
+    #overview .overview-objective::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 26px;
+      height: 1px;
+      background: #f47724;
+      box-shadow: 0 0 10px rgba(244, 119, 36, .62);
+      content: "";
+    }
+
+    #overview .overview-objective-icon,
+    #overview .overview-objective-index,
+    #overview .overview-objective-title {
+      transition: color 180ms ease, text-shadow 180ms ease;
+    }
+
+    #overview .overview-objective:hover .overview-objective-icon,
+    #overview .overview-objective:hover .overview-objective-index,
+    #overview .overview-objective:hover .overview-objective-title {
+      color: #f47724;
+      text-shadow: 0 0 16px rgba(244, 119, 36, .24);
+    }
+
+    #overview .overview-timeline-list {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      padding-top: 8px;
+    }
+
+    #overview .overview-timeline-list::before {
+      position: absolute;
+      top: 18px;
+      right: 8%;
+      left: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(244, 119, 36, .95), rgba(244, 119, 36, .48));
+      box-shadow: 0 0 10px rgba(244, 119, 36, .28);
+      content: "";
+    }
+
+    #overview .overview-timeline-item {
+      position: relative;
+      padding: 0 16px 0 0;
+      text-align: center;
+    }
+
+    #overview .overview-timeline-item::before {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      margin: 0 auto 12px;
+      place-items: center;
+      border: 1px solid #f47724;
+      border-radius: 50%;
+      background: #080c12;
+      box-shadow: 0 0 0 4px rgba(244, 119, 36, .08), 0 0 14px rgba(244, 119, 36, .24);
+      content: "";
+    }
+
+    #overview .overview-timeline-icon {
+      position: absolute;
+      z-index: 1;
+      top: 5px;
+      left: 50%;
+      color: #fff;
+      font-size: 13px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    #overview .overview-timeline-item + .overview-timeline-item::after {
+      position: absolute;
+      top: 11px;
+      right: -3px;
+      width: 7px;
+      height: 7px;
+      border-top: 1px solid #f47724;
+      border-right: 1px solid #f47724;
+      content: "";
+      transform: rotate(45deg);
+    }
+
+    #overview.is-reveal-ready [data-overview-reveal] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 560ms ease, transform 560ms cubic-bezier(.2, 0, 0, 1);
+    }
+
+    #overview.is-reveal-ready [data-overview-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1023px) {
+      #overview .overview-main {
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      }
+
+      #overview .overview-objectives-panel {
+        grid-column: 1 / -1;
+      }
+
+      #overview .overview-visual {
+        min-height: 250px;
+        max-height: 300px;
+      }
+
+      #overview .overview-visual-image {
+        min-height: 250px;
+        object-position: 50% 54%;
+      }
+
+      #overview .overview-intro {
+        padding: 0 0 0 16px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      #overview .overview-main {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #overview .overview-objectives-panel {
+        grid-column: auto;
+      }
+
+      #overview .overview-timeline-list {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 0 0 0 8px;
+      }
+
+      #overview .overview-timeline-list::before {
+        top: 10px;
+        bottom: 10px;
+        left: 19px;
+        width: 1px;
+        height: auto;
+      }
+
+      #overview .overview-timeline-item {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        column-gap: 14px;
+        padding: 0;
+        text-align: left;
+      }
+
+      #overview .overview-timeline-item::before {
+        grid-row: 1 / span 3;
+        margin: 2px 0 0;
+      }
+
+      #overview .overview-timeline-icon {
+        top: 7px;
+        left: 12px;
+        transform: none;
+      }
+
+      #overview .overview-timeline-item + .overview-timeline-item::after {
+        display: none;
+      }
+
+      #overview .overview-objective {
+        min-height: 146px;
+        padding: 15px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      #overview .overview-objectives {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #overview .overview-objective,
+      #overview .overview-objective-icon,
+      #overview .overview-objective-index,
+      #overview .overview-objective-title,
+      #overview .overview-objective:hover,
+      #overview.is-reveal-ready [data-overview-reveal] {
+        transition: none !important;
+        transform: none !important;
+        translate: none !important;
+      }
+
+      #overview.is-reveal-ready [data-overview-reveal] {
+        opacity: 1 !important;
+      }
+    }
+
+    #training {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 12% 72%, rgba(244,119,36,.09), transparent 32%),
+        radial-gradient(ellipse at 88% 18%, rgba(42,86,132,.14), transparent 38%),
+        linear-gradient(135deg, #070a10 0%, #090e18 54%, #06080d 100%);
+    }
+
+    #training::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.014) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.014) 1px, transparent 1px);
+      background-size: 84px 84px;
+      content: "";
+      mask-image: linear-gradient(180deg, #000 0%, transparent 88%);
+      pointer-events: none;
+    }
+
+    #training .training-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+      align-items: stretch;
+      gap: clamp(32px, 5vw, 76px);
+    }
+
+    #training .training-kicker {
+      display: inline-flex;
+      width: max-content;
+      max-width: 100%;
+      align-items: center;
+      gap: 8px;
+      border-left: 2px solid #f47724;
+      background: linear-gradient(90deg, rgba(244,119,36,.1), transparent);
+      padding: 7px 12px 7px 10px;
+      color: #f47724;
+      letter-spacing: .19em;
+    }
+
+    #training .training-heading {
+      font-size: clamp(2.5rem, 5.2vw, 5rem);
+      line-height: .96;
+      letter-spacing: -.048em;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    #training .training-heading span {
+      display: block;
+      color: #f47724;
+      margin-top: .08em;
+    }
+
+    #training .training-feature {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      padding: 12px 8px 12px 0;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    #training .training-feature:hover {
+      border-color: rgba(244,119,36,.52);
+      transform: translateX(3px);
+    }
+
+    #training .training-feature:last-child {
+      border-bottom: 0;
+    }
+
+    #training .training-feature-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgba(244,119,36,.46);
+      background: rgba(244,119,36,.035);
+      color: #f47724;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    #training .training-feature:hover .training-feature-icon {
+      border-color: #f47724;
+      background: rgba(244,119,36,.12);
+      color: #f4c16b;
+    }
+
+    #training .training-featured {
+      position: relative;
+      min-height: 470px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.17);
+      background: #0a0d13;
+      box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    }
+
+    #training .training-featured::before,
+    #training .training-featured::after {
+      position: absolute;
+      z-index: 3;
+      content: "";
+      pointer-events: none;
+    }
+
+    #training .training-featured::before {
+      top: 0;
+      left: 0;
+      width: 34%;
+      height: 2px;
+      background: #f47724;
+      box-shadow: 0 0 14px rgba(244,119,36,.26);
+    }
+
+    #training .training-featured::after {
+      right: 14px;
+      bottom: 14px;
+      width: 58px;
+      height: 58px;
+      border-right: 1px solid rgba(244,119,36,.58);
+      border-bottom: 1px solid rgba(244,119,36,.58);
+    }
+
+    #training .training-featured-image {
+      width: 100%;
+      height: 100%;
+      min-height: 470px;
+      object-fit: cover;
+      object-position: center;
+      opacity: .9;
+      transition: transform 650ms cubic-bezier(.2,0,0,1), opacity 250ms ease;
+    }
+
+    #training .training-featured:hover .training-featured-image {
+      transform: scale(1.018);
+      opacity: .98;
+    }
+
+    #training .training-featured-overlay {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(6,9,18,.2) 28%, rgba(6,9,18,.94) 100%);
+      padding: 90px 28px 24px;
+    }
+
+    #training .training-image-fallback {
+      display: none;
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      place-items: center;
+      border: 1px dashed rgba(244,119,36,.3);
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+        #101014;
+      background-size: 32px 32px;
+      color: rgba(255,255,255,.64);
+      font: 500 11px/1.6 "Spline Sans Mono", monospace;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    #training .training-featured.is-unavailable .training-featured-image {
+      opacity: 0;
+    }
+
+    #training .training-featured.is-unavailable .training-image-fallback {
+      display: grid;
+    }
+
+    #gallery {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 72% 100%, rgba(244,119,36,.075), transparent 36%),
+        linear-gradient(180deg, #080b12 0%, #06080d 100%);
+    }
+
+    #gallery .gallery-shell {
+      position: relative;
+    }
+
+    #gallery .gallery-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+      padding-bottom: 14px;
+    }
+
+    #gallery .gallery-bar::after {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: min(18%, 180px);
+      height: 2px;
+      background: linear-gradient(90deg, #f47724, rgba(244,119,36,0));
+      content: "";
+    }
+
+    #gallery .gallery-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(250px, 30%);
+      gap: 16px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      touch-action: pan-x;
+      padding: 2px 2px 10px;
+    }
+
+    #gallery .gallery-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    #gallery .gallery-item {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.14);
+      background: #0b0e14;
+      cursor: zoom-in;
+      scroll-snap-align: start;
+      transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+    }
+
+    #gallery .gallery-item::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 34px;
+      height: 34px;
+      border-top: 1px solid rgba(244,119,36,.9);
+      border-right: 1px solid rgba(244,119,36,.9);
+      content: "";
+      pointer-events: none;
+      transition: width 220ms ease, height 220ms ease;
+    }
+
+    #gallery .gallery-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 450ms cubic-bezier(.2,0,0,1), opacity 180ms ease;
+    }
+
+    #gallery .gallery-item:hover .gallery-image,
+    #gallery .gallery-item:focus-visible .gallery-image {
+      transform: scale(1.035);
+    }
+
+    #gallery .gallery-item:hover,
+    #gallery .gallery-item:focus-visible {
+      border-color: rgba(244,119,36,.72);
+      box-shadow: 0 12px 30px rgba(0,0,0,.3);
+    }
+
+    #gallery .gallery-item:hover::after,
+    #gallery .gallery-item:focus-visible::after {
+      width: 48px;
+      height: 48px;
+    }
+
+    #gallery .gallery-item:focus-visible {
+      outline: 2px solid #f47724;
+      outline-offset: 3px;
+    }
+
+    #gallery .gallery-caption {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(6,9,18,.76) 44%, rgba(6,9,18,.96) 100%);
+      padding: 54px 14px 13px;
+      color: #fff;
+      font: 500 10px/1.5 "Spline Sans Mono", monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    #gallery .gallery-fallback {
+      display: none;
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      place-items: center;
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+        #101014;
+      background-size: 24px 24px;
+      color: rgba(255,255,255,.58);
+      font: 500 9px/1.5 "Spline Sans Mono", monospace;
+      letter-spacing: .06em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    #gallery .gallery-item.is-unavailable .gallery-fallback {
+      display: grid;
+    }
+
+    #gallery .gallery-item.is-unavailable .gallery-image {
+      opacity: 0;
+    }
+
+    #gallery .gallery-control {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      place-items: center;
+      border: 1px solid rgba(244,119,36,.52);
+      border-radius: 0;
+      background: rgba(6,9,18,.64);
+      color: #fff;
+      transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    #gallery .gallery-control:hover {
+      border-color: #f47724;
+      background: rgba(244,119,36,.12);
+      color: #f4c16b;
+      transform: translateY(-2px);
+    }
+
+    #gallery #gallery-view-more {
+      border-color: rgba(244,119,36,.66);
+      background: rgba(244,119,36,.035);
+      letter-spacing: .14em;
+      transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    #gallery #gallery-view-more:hover {
+      border-color: #f47724;
+      background: rgba(244,119,36,.12);
+      color: #f4c16b;
+      transform: translateY(-2px);
+    }
+
+    #training-gallery-lightbox {
+      position: fixed;
+      z-index: 2000;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(3,5,9,.94);
+      padding: 24px;
+    }
+
+    #training-gallery-lightbox.is-open {
+      display: grid;
+    }
+
+    #training-gallery-lightbox .lightbox-shell {
+      position: relative;
+      width: min(1100px, 94vw);
+      max-height: 88vh;
+    }
+
+    #training-gallery-lightbox img {
+      display: block;
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+    }
+
+    #training-gallery-lightbox .lightbox-caption {
+      margin-top: 10px;
+      color: #fff;
+      font: 500 11px/1.5 "Spline Sans Mono", monospace;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    #training-gallery-lightbox .lightbox-close {
+      position: absolute;
+      z-index: 2;
+      top: -48px;
+      right: 0;
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgba(244,119,36,.72);
+      color: #fff;
+    }
+
+    @media (max-width: 767px) {
+      #training .training-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      #training .training-featured,
+      #training .training-featured-image {
+        min-height: 340px;
+      }
+
+      #gallery .gallery-track {
+        grid-auto-columns: 84%;
+        gap: 12px;
+      }
+
+      #gallery .gallery-bar {
+        align-items: flex-start;
+        gap: 9px;
+      }
+
+      #gallery .gallery-bar::after {
+        display: none;
+      }
+
+      #training .training-featured-overlay {
+        padding: 72px 18px 18px;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      #training .training-layout {
+        grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+        gap: 30px;
+      }
+
+      #training .training-featured,
+      #training .training-featured-image {
+        min-height: 390px;
+      }
+
+      #gallery .gallery-track {
+        grid-auto-columns: minmax(240px, 38%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #training .training-feature,
+      #training .training-feature-icon,
+      #training .training-featured-image,
+      #gallery .gallery-track,
+      #gallery .gallery-image,
+      #gallery .gallery-item,
+      #gallery .gallery-item::after,
+      #gallery .gallery-control,
+      #gallery #gallery-view-more {
+        transition: none !important;
+        scroll-behavior: auto !important;
+        transform: none !important;
+      }
+    }
+
+    #mission-registration-form[hidden],
+    #pass-preview-panel[hidden],
+    #pass-reference-template[hidden],
+    #pass-launch-overlay[hidden],
+    #pass-final-view[hidden],
+    #launch-stage[hidden] {
+      display: none !important;
+    }
+
+    html.pass-experience-open,
+    body.pass-experience-open {
+      overflow: hidden !important;
+    }
+
+    #pass-launch-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: #101014;
+      color: #fff;
+    }
+
+    .launch-stage,
+    .launch-camera,
+    .launch-flash,
+    .pass-final-view {
+      position: absolute;
+      inset: 0;
+    }
+
+    .launch-stage {
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 84%, rgba(244, 119, 36, 0.22), transparent 34%),
+        radial-gradient(ellipse at 50% 100%, #25201d 0, #101014 56%);
+    }
+
+    .launch-camera {
+      overflow: hidden;
+      transform-origin: 50% 82%;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(255,255,255,.36) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 76% 18%, rgba(244,193,107,.42) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 85% 43%, rgba(255,255,255,.22) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 30% 56%, rgba(244,193,107,.25) 0 1px, transparent 1.5px);
+      background-size: 100% 100%;
+    }
+
+    #pass-launch-overlay.is-launching .launch-camera {
+      animation: launch-camera-move 3.2s cubic-bezier(.45, .05, .72, .54) both;
+    }
+
+    .launch-caption {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      color: rgba(244, 193, 107, .8);
+      font: 500 11px/1.4 "Spline Sans Mono", monospace;
+      letter-spacing: .18em;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+
+    .launch-caption-top {
+      top: max(28px, env(safe-area-inset-top));
+    }
+
+    .launch-caption-bottom {
+      bottom: max(24px, env(safe-area-inset-bottom));
+      color: rgba(255, 255, 255, .62);
+      letter-spacing: .12em;
+    }
+
+    .launch-horizon {
+      position: absolute;
+      right: 8%;
+      bottom: 13vh;
+      left: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244, 119, 36, .58), transparent);
+      box-shadow: 0 0 24px rgba(244, 119, 36, .34);
+    }
+
+    .launch-pad {
+      position: absolute;
+      bottom: 8vh;
+      left: 50%;
+      width: min(74vw, 520px);
+      height: 5vh;
+      border-top: 1px solid rgba(184, 184, 184, .22);
+      background: linear-gradient(180deg, rgba(62, 53, 48, .3), transparent);
+      transform: translateX(-50%);
+      clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
+    }
+
+    .launch-smoke {
+      position: absolute;
+      bottom: 10vh;
+      left: 50%;
+      width: min(72vw, 390px);
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(184, 184, 184, .28) 0, rgba(103, 99, 99, .15) 30%, transparent 72%);
+      filter: blur(18px);
+      opacity: 0;
+      transform: translateX(-50%) scale(.55);
+      transform-origin: 50% 100%;
+    }
+
+    #pass-launch-overlay.is-launching .launch-smoke {
+      animation: launch-smoke-rise 2.6s ease-out .42s both;
+    }
+
+    .launch-vehicle {
+      position: absolute;
+      z-index: 2;
+      bottom: 12vh;
+      left: 50%;
+      width: clamp(76px, 10vw, 116px);
+      height: auto;
+      max-height: 58vh;
+      overflow: visible;
+      filter: drop-shadow(0 0 18px rgba(244, 119, 36, .26));
+      transform: translateX(-50%);
+      transform-origin: 50% 90%;
+    }
+
+    #pass-launch-overlay.is-launching .launch-vehicle {
+      animation: rocket-ascent 3.2s cubic-bezier(.48, .02, .78, .44) both;
+    }
+
+    .launch-flame-outer {
+      opacity: .9;
+      transform-origin: 80px 300px;
+    }
+
+    .launch-flame-core {
+      opacity: .92;
+      transform-origin: 80px 300px;
+    }
+
+    #pass-launch-overlay.is-launching .launch-flame-outer {
+      animation: engine-ignite 2.8s ease-in-out both;
+    }
+
+    #pass-launch-overlay.is-launching .launch-flame-core {
+      animation: engine-core 2.8s ease-in-out both;
+    }
+
+    .launch-particle {
+      position: absolute;
+      bottom: 15vh;
+      left: 50%;
+      z-index: 1;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #f4c16b;
+      box-shadow: 0 0 10px 2px rgba(244, 119, 36, .62);
+      opacity: 0;
+    }
+
+    #pass-launch-overlay.is-launching .launch-particle {
+      animation: launch-particle-rise 1.4s ease-out var(--particle-delay) both;
+    }
+
+    .launch-particle:nth-of-type(1) { --particle-delay: .34s; margin-left: -76px; }
+    .launch-particle:nth-of-type(2) { --particle-delay: .58s; margin-left: 54px; }
+    .launch-particle:nth-of-type(3) { --particle-delay: .76s; margin-left: -38px; }
+    .launch-particle:nth-of-type(4) { --particle-delay: .91s; margin-left: 88px; }
+    .launch-particle:nth-of-type(5) { --particle-delay: 1.08s; margin-left: -104px; }
+
+    .launch-flash {
+      z-index: 4;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 58%, rgba(255, 255, 255, .98) 0, rgba(255, 242, 219, .92) 12%, rgba(244, 119, 36, .6) 35%, rgba(244, 119, 36, .12) 62%, transparent 78%),
+        #fff;
+      opacity: 0;
+    }
+
+    #pass-launch-overlay.flash-active .launch-flash {
+      animation: cinematic-flash 650ms ease-out both;
+    }
+
+    .pass-final-view {
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+    }
+
+    .pass-reveal-shell {
+      width: min(760px, 100%);
+      border-radius: 8px;
+      filter: drop-shadow(0 0 34px rgba(244, 119, 36, .22));
+      transform-style: preserve-3d;
+    }
+
+    #pass-launch-overlay.pass-visible .pass-reveal-shell {
+      animation: mission-pass-reveal 900ms cubic-bezier(.18, .84, .25, 1) both;
+    }
+
+    .pass-final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px 8px 4px;
+    }
+
+    #rocket-interactive-panel [hidden],
+    #gesture-camera-preview[hidden] {
+      display: none !important;
+    }
+
+    .rocket-view-stage {
+      position: relative;
+      height: clamp(340px, 42vw, 520px);
+      min-height: 340px;
+      overflow: hidden;
+      border: 1px solid rgba(139, 126, 119, .55);
+      border-radius: 6px;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(244, 119, 36, .12), transparent 42%),
+        linear-gradient(rgba(244, 193, 107, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 193, 107, .045) 1px, transparent 1px),
+        #101014;
+      background-size: auto, 32px 32px, 32px 32px, auto;
+      isolation: isolate;
+    }
+
+    .rocket-view-stage::before,
+    .rocket-view-stage::after {
+      position: absolute;
+      z-index: 1;
+      width: 22px;
+      height: 22px;
+      border-color: rgba(244, 193, 107, .72);
+      content: "";
+      pointer-events: none;
+    }
+
+    .rocket-view-stage::before {
+      top: 10px;
+      left: 10px;
+      border-top: 1px solid;
+      border-left: 1px solid;
+    }
+
+    .rocket-view-stage::after {
+      right: 10px;
+      bottom: 10px;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+    }
+
+    #systems {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 83%, rgba(32, 99, 164, .2), transparent 34%),
+        radial-gradient(ellipse at 52% 64%, rgba(244, 119, 36, .09), transparent 42%),
+        #05080e;
+    }
+
+    #systems::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.62) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(244,193,107,.42) 0 1px, transparent 1.4px);
+      background-position: 14px 21px, 71px 44px;
+      background-size: 137px 121px, 191px 173px;
+      content: "";
+      opacity: .25;
+      pointer-events: none;
+    }
+
+    #systems .systems-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    #systems .systems-topline,
+    #systems .systems-bottom-nav {
+      border-color: rgba(244, 119, 36, .44);
+    }
+
+    #systems .systems-topline {
+      min-height: 48px;
+      border-bottom: 1px solid;
+    }
+
+    #systems .systems-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(0, 1.65fr) minmax(0, .9fr);
+      align-items: center;
+      gap: clamp(18px, 2vw, 32px);
+    }
+
+    #systems .systems-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      border: 1px solid #f47724;
+      padding: 5px 10px;
+      color: #f47724;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    #systems .systems-visual {
+      position: relative;
+      min-width: 0;
+    }
+
+    #systems .rocket-view-stage {
+      height: clamp(440px, 47vw, 610px);
+      min-height: 400px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 0;
+      background:
+        radial-gradient(ellipse at 50% 75%, rgba(89, 164, 255, .2), transparent 32%),
+        radial-gradient(ellipse at 50% 65%, rgba(244, 119, 36, .16), transparent 25%),
+        linear-gradient(180deg, rgba(5, 8, 14, .04) 0%, rgba(5, 8, 14, .06) 57%, rgba(5, 8, 14, .22) 100%),
+        repeating-linear-gradient(0deg, transparent 0 47px, rgba(255,255,255,.022) 48px),
+        repeating-linear-gradient(90deg, transparent 0 47px, rgba(255,255,255,.022) 48px),
+        transparent;
+    }
+
+    #systems .rocket-view-stage::before,
+    #systems .rocket-view-stage::after {
+      z-index: 4;
+      border-color: rgba(244, 119, 36, .68);
+    }
+
+    #systems .rocket-view-stage::before {
+      top: 0;
+      left: 0;
+    }
+
+    #systems .rocket-view-stage::after {
+      right: 0;
+      bottom: 0;
+    }
+
+    #systems .systems-earth-horizon {
+      position: absolute;
+      z-index: 0;
+      right: -24%;
+      bottom: -34%;
+      left: -24%;
+      height: 54%;
+      border: 1px solid rgba(112, 184, 255, .58);
+      border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(102, 173, 255, .5), rgba(38, 91, 151, .2) 12%, rgba(3, 10, 23, .95) 52%),
+        repeating-linear-gradient(174deg, transparent 0 18px, rgba(145, 190, 245, .08) 19px, transparent 20px);
+      box-shadow: 0 -7px 32px rgba(89, 164, 255, .35), inset 0 8px 22px rgba(103, 172, 255, .16);
+      pointer-events: none;
+    }
+
+    #systems .systems-orbit {
+      position: absolute;
+      z-index: 2;
+      top: 49%;
+      left: 50%;
+      width: min(74%, 390px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(244, 119, 36, .25);
+      border-radius: 50%;
+      box-shadow: 0 0 22px rgba(244, 119, 36, .08), inset 0 0 22px rgba(244, 119, 36, .04);
+      transform: translate(-50%, -50%) rotateX(68deg);
+      animation: systems-orbit-spin 48s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes systems-orbit-spin {
+      from { rotate: 0deg; }
+      to { rotate: 360deg; }
+    }
+
+    #systems .systems-orbit::before,
+    #systems .systems-orbit::after {
+      position: absolute;
+      inset: 8%;
+      border: 1px dashed rgba(244, 193, 107, .3);
+      border-radius: 50%;
+      content: "";
+    }
+
+    #systems .systems-orbit::after {
+      inset: -10%;
+      border-color: rgba(244, 119, 36, .18);
+      border-style: solid;
+    }
+
+    #systems .systems-center-hud {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: 50%;
+      width: min(76%, 390px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(244, 119, 36, .12);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    #systems .systems-center-hud::before,
+    #systems .systems-center-hud::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244,119,36,.48), transparent);
+      content: "";
+      transform: translate(-50%, -50%);
+    }
+
+    #systems .systems-center-hud::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    #systems .rocket-view-label {
+      top: auto;
+      bottom: 17px;
+      left: 50%;
+      z-index: 5;
+      width: max-content;
+      max-width: calc(100% - 32px);
+      border: 1px solid rgba(244, 119, 36, .56);
+      background: rgba(5, 8, 14, .82);
+      padding: 8px 14px;
+      color: #fff;
+      transform: translateX(-50%);
+    }
+
+    #systems .systems-model-note {
+      position: absolute;
+      z-index: 5;
+      top: 16px;
+      left: 16px;
+      max-width: min(58%, 240px);
+      border-left: 1px solid #f47724;
+      background: rgba(5, 8, 14, .72);
+      padding: 6px 8px;
+      color: rgba(255,255,255,.72);
+      font: 500 8px/1.5 "Spline Sans Mono", monospace;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    #systems .rocket-view-readout {
+      z-index: 5;
+      top: 18px;
+      right: 18px;
+      bottom: auto;
+    }
+
+    #systems #rocket-model-canvas {
+      z-index: 1;
+    }
+
+    #systems .systems-panel {
+      border-left: 1px solid rgba(244, 119, 36, .56);
+      padding-left: clamp(16px, 2vw, 28px);
+    }
+
+    #systems .systems-feature {
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding: 12px 0;
+    }
+
+    #systems .systems-feature:last-child {
+      border-bottom: 0;
+    }
+
+    #systems .systems-component {
+      width: 100%;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding: 10px 0;
+      text-align: left;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    #systems .systems-component:hover,
+    #systems .systems-component[aria-pressed="true"] {
+      border-color: #f47724;
+      color: #f4c16b;
+    }
+
+    #systems .systems-component:focus-visible,
+    #systems .systems-control:focus-visible,
+    #systems .systems-nav-link:focus-visible {
+      outline: 2px solid #f4c16b;
+      outline-offset: 3px;
+    }
+
+    #systems .systems-controls {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: -6px;
+    }
+
+    #systems .systems-control {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid rgba(244,119,36,.55);
+      background: rgba(5,8,14,.82);
+      padding: 7px 12px;
+      color: #f4c16b;
+      font: 500 10px/1.3 "Spline Sans Mono", monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    #systems .systems-control:hover {
+      border-color: #f47724;
+      background: rgba(244,119,36,.15);
+      color: #fff;
+    }
+
+    #systems .systems-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid;
+      border-bottom: 1px solid;
+      background: rgba(4,7,12,.76);
+    }
+
+    #systems .systems-nav-link {
+      display: flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-right: 1px solid rgba(244,119,36,.28);
+      padding: 10px 12px;
+      color: rgba(255,255,255,.78);
+      font: 500 10px/1.4 "Spline Sans Mono", monospace;
+      letter-spacing: .07em;
+      text-align: center;
+      text-transform: uppercase;
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+
+    #systems .systems-nav-link:last-child {
+      border-right: 0;
+    }
+
+    #systems .systems-nav-link:hover,
+    #systems .systems-nav-link[aria-current="location"] {
+      background: rgba(244,119,36,.1);
+      color: #f4c16b;
+    }
+
+    @media (max-width: 1023px) {
+      #systems .systems-layout {
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      }
+
+      #systems .systems-visual {
+        grid-column: 1 / -1;
+        grid-row: 1;
+      }
+
+      #systems .rocket-view-stage {
+        height: 500px;
+      }
+
+      #systems .systems-panel {
+        border-left: 1px solid rgba(244, 119, 36, .56);
+      }
+    }
+
+    @media (max-width: 640px) {
+      #systems .systems-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #systems .systems-visual {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      #systems .rocket-view-stage {
+        height: min(118vw, 470px);
+        min-height: 350px;
+      }
+
+      #systems .systems-panel {
+        border-top: 1px solid rgba(244, 119, 36, .56);
+        border-left: 0;
+        padding: 16px 0 0;
+      }
+
+      #systems .systems-bottom-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      #systems .systems-nav-link:nth-child(2) {
+        border-right: 0;
+      }
+
+      #systems .systems-nav-link:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(244,119,36,.28);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #systems .systems-orbit {
+        animation: none;
+      }
+    }
+
+    #rocket-model-canvas,
+    #rocket-model-canvas canvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    #rocket-model-canvas canvas {
+      cursor: grab;
+      outline: none;
+      touch-action: none;
+    }
+
+    #rocket-model-canvas canvas:active {
+      cursor: grabbing;
+    }
+
+    #rocket-model-canvas canvas:focus-visible {
+      outline: 2px solid #f4c16b;
+      outline-offset: -3px;
+    }
+
+    .rocket-view-label,
+    .rocket-view-readout {
+      position: absolute;
+      z-index: 2;
+      color: #f4c16b;
+      font: 500 10px/1.5 "Spline Sans Mono", monospace;
+      letter-spacing: .12em;
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+
+    .rocket-view-label {
+      top: 18px;
+      left: 20px;
+    }
+
+    .rocket-view-readout {
+      right: 18px;
+      bottom: 16px;
+      display: grid;
+      gap: 2px;
+      color: rgba(255, 255, 255, .76);
+      text-align: right;
+    }
+
+    .rocket-render-status {
+      position: absolute;
+      z-index: 3;
+      inset: 50% auto auto 50%;
+      max-width: 80%;
+      padding: 10px 14px;
+      border: 1px solid rgba(244, 119, 36, .5);
+      border-radius: 4px;
+      background: rgba(16, 16, 20, .92);
+      color: #f4c16b;
+      font: 500 11px/1.5 "Spline Sans Mono", monospace;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+      transform: translate(-50%, -50%);
+    }
+
+    .rocket-camera-preview {
+      position: absolute;
+      z-index: 4;
+      top: 14px;
+      right: 14px;
+      width: clamp(112px, 20vw, 176px);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid rgba(244, 193, 107, .75);
+      border-radius: 4px;
+      background: #101014;
+      box-shadow: 0 0 20px rgba(0, 0, 0, .45);
+    }
+
+    .rocket-camera-preview video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .rocket-camera-preview span {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      left: 5px;
+      padding: 3px 5px;
+      background: rgba(16, 16, 20, .78);
+      color: #f4c16b;
+      font: 500 8px/1.4 "Spline Sans Mono", monospace;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .rocket-control-led {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #71665f;
+      box-shadow: 0 0 0 3px rgba(113, 102, 95, .13);
+    }
+
+    .rocket-control-led.is-live {
+      background: #6dd58c;
+      box-shadow: 0 0 10px rgba(109, 213, 140, .72);
+    }
+
+    .rocket-control-led.is-paused {
+      background: #f4c16b;
+      box-shadow: 0 0 10px rgba(244, 193, 107, .52);
+    }
+
+    #activate-gesture-control:disabled {
+      cursor: wait;
+      opacity: .58;
+    }
+
+    .rocket-control-help {
+      border: 1px solid #3e3530;
+      border-radius: 4px;
+      background: rgba(16, 16, 20, .45);
+      padding: 12px;
+    }
+
+    .rocket-control-help kbd {
+      border: 1px solid #51463f;
+      border-radius: 3px;
+      padding: 1px 5px;
+      color: #f4c16b;
+      font: inherit;
+    }
+
+    #rocket-schematic-details summary {
+      cursor: pointer;
+    }
+
+    #rocket-schematic-details[open] summary {
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .rocket-view-stage {
+        height: 360px;
+        min-height: 320px;
+      }
+
+      .rocket-view-label {
+        top: 14px;
+        left: 14px;
+        max-width: 40%;
+      }
+
+      .rocket-camera-preview {
+        top: 12px;
+        right: 12px;
+        width: 112px;
+      }
+    }
+
+    #pass-launch-overlay.pass-visible .pass-final-actions {
+      animation: pass-actions-reveal 500ms ease-out 280ms both;
+    }
+
+    @keyframes launch-camera-move {
+      0%, 22% { transform: scale(1); }
+      35% { transform: translateY(2px) scale(1.025); }
+      65% { transform: translateY(7px) scale(1.07); }
+      100% { transform: translateY(12px) scale(1.12); }
+    }
+
+    @keyframes rocket-ascent {
+      0%, 24% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      31% { transform: translate(calc(-50% + 1px), -5vh) scale(1.02); }
+      56% { transform: translate(calc(-50% - 1px), -42vh) scale(.96); }
+      100% { opacity: 0; transform: translate(-50%, -125vh) scale(.82); }
+    }
+
+    @keyframes engine-ignite {
+      0% { opacity: 0; transform: scaleY(.12); }
+      20% { opacity: .75; transform: scaleY(.72); }
+      36%, 100% { opacity: .96; transform: scaleY(1); }
+    }
+
+    @keyframes engine-core {
+      0%, 12% { opacity: 0; transform: scaleY(.08); }
+      25% { opacity: .9; transform: scaleY(.72); }
+      40%, 100% { opacity: 1; transform: scaleY(1); }
+    }
+
+    @keyframes launch-smoke-rise {
+      0% { opacity: 0; transform: translate(-50%, 18px) scale(.55); }
+      32% { opacity: .52; }
+      100% { opacity: 0; transform: translate(-50%, -34px) scale(1.45); }
+    }
+
+    @keyframes launch-particle-rise {
+      0% { opacity: 0; transform: translateY(0) scale(.5); }
+      20% { opacity: .8; }
+      100% { opacity: 0; transform: translateY(-110px) scale(.15); }
+    }
+
+    @keyframes cinematic-flash {
+      0% { opacity: 0; }
+      20% { opacity: .96; }
+      42% { opacity: .7; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes mission-pass-reveal {
+      from { opacity: 0; transform: perspective(1200px) rotateX(12deg) scale(.88) translateY(24px); }
+      to { opacity: 1; transform: perspective(1200px) rotateX(0) scale(1) translateY(0); }
+    }
+
+    @keyframes pass-actions-reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .launch-vehicle {
+        bottom: 14vh;
+        width: 80px;
+      }
+
+      .launch-pad {
+        width: 90vw;
+      }
+
+      .pass-reveal-shell {
+        width: 100%;
+      }
+
+      .pass-final-actions {
+        flex-direction: column;
+      }
+
+      .pass-final-actions button {
+        width: 100%;
+      }
+    }
+
+    @media (max-height: 720px) {
+      .pass-final-view {
+        align-items: flex-start;
+      }
+
+      .pass-reveal-shell {
+        margin: 0 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #pass-launch-overlay.is-launching *,
+      #pass-launch-overlay.flash-active *,
+      #pass-launch-overlay.pass-visible * {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    #leadership {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      border-top: 1px solid #3e3530;
+      background: #080b11;
+    }
+
+    #leadership::before {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        radial-gradient(1px 1px at 8% 18%, rgba(255, 255, 255, .64), transparent 1.6px),
+        radial-gradient(1px 1px at 17% 63%, rgba(244, 193, 107, .52), transparent 1.7px),
+        radial-gradient(1px 1px at 33% 31%, rgba(255, 255, 255, .46), transparent 1.6px),
+        radial-gradient(1px 1px at 47% 76%, rgba(255, 255, 255, .48), transparent 1.6px),
+        radial-gradient(1px 1px at 61% 16%, rgba(244, 193, 107, .48), transparent 1.6px),
+        radial-gradient(1px 1px at 74% 58%, rgba(255, 255, 255, .48), transparent 1.6px),
+        radial-gradient(1px 1px at 89% 28%, rgba(255, 255, 255, .56), transparent 1.6px);
+      content: "";
+      opacity: .48;
+      pointer-events: none;
+    }
+
+    #leadership::after {
+      position: absolute;
+      right: 0;
+      bottom: -214px;
+      left: 0;
+      z-index: 0;
+      height: 360px;
+      border-top: 1px solid rgba(111, 177, 214, .2);
+      border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(48, 108, 146, .2), transparent 68%);
+      box-shadow: 0 -8px 38px rgba(48, 108, 151, .08);
+      content: "";
+      pointer-events: none;
+    }
+
+    #leadership .leadership-shell {
+      position: relative;
+      z-index: 1;
+      width: min(1260px, 100%);
+      margin: 0 auto;
+      padding: 104px 32px 112px;
+    }
+
+    #leadership .leadership-heading {
+      max-width: 760px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    #leadership .leadership-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      color: #f47724;
+      font: 500 11px/1.4 "Spline Sans Mono", monospace;
+      letter-spacing: .2em;
+    }
+
+    #leadership .leadership-kicker::before,
+    #leadership .leadership-kicker::after {
+      width: 28px;
+      height: 1px;
+      background: #f47724;
+      content: "";
+    }
+
+    #leadership .leadership-title {
+      margin: 0;
+      color: #fff;
+      font: 700 clamp(32px, 4vw, 48px)/1.08 "Wix Madefor Display", sans-serif;
+      letter-spacing: -.035em;
+    }
+
+    #leadership .leadership-tagline {
+      margin: 14px 0 0;
+      color: #f47724;
+      font: 500 clamp(18px, 2vw, 23px)/1.35 "Wix Madefor Display", sans-serif;
+      letter-spacing: -.01em;
+    }
+
+    #leadership .leadership-intro {
+      max-width: 660px;
+      margin: 16px auto 0;
+      color: #b8b8b8;
+      font: 400 16px/1.75 "Instrument Sans", sans-serif;
+    }
+
+    #leadership .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 24px;
+    }
+
+    #leadership .leadership-card {
+      display: flex;
+      min-width: 0;
+      height: 100%;
+      flex-direction: column;
+      padding: 12px;
+      border: 1px solid rgba(148, 166, 182, .18);
+      border-top-color: rgba(244, 119, 36, .52);
+      background: rgba(5, 9, 15, .76);
+      transition: border-color 180ms ease-out, transform 220ms cubic-bezier(.2, 0, 0, 1), box-shadow 220ms ease-out;
+    }
+
+    #leadership .leadership-card:hover,
+    #leadership .leadership-card:focus-within {
+      border-color: rgba(244, 119, 36, .78);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .22);
+      transform: translateY(-4px);
+    }
+
+    #leadership .leadership-portrait {
+      position: relative;
+      overflow: hidden;
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 7px;
+      aspect-ratio: 4 / 5;
+      border: 1px solid rgba(244, 119, 36, .4);
+      background: #090e15;
+    }
+
+    #leadership .leadership-portrait::after {
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(244, 119, 36, .22);
+      content: "";
+      pointer-events: none;
+    }
+
+    #leadership .leadership-portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+      transition: transform 500ms cubic-bezier(.2, 0, 0, 1);
+    }
+
+    #leadership .leadership-card:hover .leadership-portrait img,
+    #leadership .leadership-card:focus-within .leadership-portrait img {
+      transform: scale(1.035);
+    }
+
+    #leadership .leadership-card--subasree .leadership-portrait img {
+      object-position: center 30%;
+    }
+
+    #leadership .leadership-profile {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 20px 4px 8px;
+    }
+
+    #leadership .leadership-name {
+      margin: 0;
+      color: #fff;
+      font: 600 clamp(20px, 2vw, 25px)/1.2 "Wix Madefor Display", sans-serif;
+      letter-spacing: .035em;
+      text-transform: uppercase;
+    }
+
+    #leadership .leadership-role {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      color: #f4c16b;
+      font: 500 11px/1.4 "Spline Sans Mono", monospace;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    #leadership .leadership-role::before {
+      width: 20px;
+      height: 1px;
+      background: #f47724;
+      content: "";
+    }
+
+    #leadership .leadership-description {
+      margin: 2px 0 0;
+      color: #c1c6cc;
+      font: 400 14px/1.75 "Instrument Sans", sans-serif;
+    }
+
+    #leadership .leadership-manifesto {
+      margin: 52px 0 0;
+      color: #b8b8b8;
+      font: 500 11px/1.6 "Spline Sans Mono", monospace;
+      letter-spacing: .15em;
+      text-align: center;
+    }
+
+    #leadership .leadership-manifesto span {
+      padding: 0 8px;
+      color: #f47724;
+    }
+
+    #leadership.is-reveal-ready [data-leadership-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 600ms cubic-bezier(.2, 0, 0, 1), transform 600ms cubic-bezier(.2, 0, 0, 1);
+    }
+
+    #leadership.is-reveal-ready [data-leadership-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #leadership.is-reveal-ready .leadership-card.is-visible:hover,
+    #leadership.is-reveal-ready .leadership-card.is-visible:focus-within {
+      transform: translateY(-4px);
+    }
+
+    #leadership.is-reveal-ready .leadership-card:nth-child(2) { transition-delay: 90ms; }
+    #leadership.is-reveal-ready .leadership-card:nth-child(3) { transition-delay: 180ms; }
+
+    @media (max-width: 980px) {
+      #leadership .leadership-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      #leadership .leadership-card:last-child {
+        grid-column: 1 / -1;
+        width: calc((100% - 20px) / 2);
+        justify-self: center;
+      }
+    }
+
+    @media (max-width: 760px) {
+      #leadership .leadership-shell {
+        padding: 76px 24px 84px;
+      }
+
+      #leadership .leadership-heading {
+        margin-bottom: 38px;
+      }
+
+      #leadership .leadership-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      #leadership .leadership-card:last-child {
+        grid-column: auto;
+        width: auto;
+      }
+
+      #leadership .leadership-description {
+        font-size: 15px;
+      }
+
+      #leadership .leadership-manifesto {
+        margin-top: 38px;
+        font-size: 10px;
+        letter-spacing: .1em;
+      }
+    }
+
+    @media (max-width: 420px) {
+      #leadership .leadership-shell {
+        padding-right: 18px;
+        padding-left: 18px;
+      }
+
+      #leadership .leadership-manifesto span {
+        padding: 0 4px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #leadership *,
+      #leadership *::before,
+      #leadership *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+
+      #leadership .leadership-card:hover,
+      #leadership .leadership-card:focus-within,
+      #leadership .leadership-card:hover .leadership-portrait img,
+      #leadership .leadership-card:focus-within .leadership-portrait img {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="#hero" class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+        <img src="aditya_x1_mission_website_desktop/unizs-logo-transparent.png" alt="UNIZS Private Limited" class="h-8 w-auto shrink-0 object-contain">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-wide uppercase">ADITYA-X1</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">UNIZS</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#overview" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-sm">Overview</span>
+        </a>
+        <a href="#systems" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-sm">Rocket Systems</span>
+        </a>
+        <a href="#payload" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-sm">Payload</span>
+        </a>
+        <a href="#event" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-sm">Mission Event</span>
+        </a>
+        <a href="#training" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-sm">Training</span>
+        </a>
+        <a href="#gallery" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-sm">Gallery</span>
+        </a>
+        <a href="#faq" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span data-design-text-token="body-sm">FAQ</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="#register" data-component-id="button-nav-cta" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-2 sm:px-gutter-md py-2.5 bg-primary text-on-primary font-body text-label-lg uppercase tracking-wider whitespace-nowrap rounded border border-primary hover:bg-secondary hover:border-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">MISSION PASS</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION — EXISTING ROCKET LAUNCH IMAGE -->
+    <section id="hero" class="relative flex min-h-[calc(100vh-5rem)] flex-col justify-end overflow-hidden border-b border-outline-variant bg-surface">
+      <img src="aditya_x1_mission_website_desktop/public/images/aditya-x1-hero.png" alt="" aria-hidden="true" class="hero-background absolute inset-0 h-full w-full object-cover object-center">
+      <div class="hero-overlay absolute inset-0" aria-hidden="true"></div>
+
+      <div class="relative z-10 mx-auto flex w-full max-w-7xl flex-col px-gutter-xl pb-24 pt-12 sm:pb-24 sm:pt-16 lg:pb-24">
+        <div class="grid grid-cols-1 items-end gap-gutter-xl lg:grid-cols-12">
+          <div class="hero-copy flex flex-col gap-gutter-md lg:col-span-7">
+            <div class="hero-reveal inline-flex items-center gap-gutter-sm self-start px-3 py-1">
+              <span class="h-2 w-2 rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-[0.16em] text-secondary">T-0 LIFTOFF • 19 DECEMBER 2026</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="hero-reveal hero-reveal-delay-1 font-display text-5xl leading-none tracking-tight text-on-surface sm:text-7xl lg:text-8xl">
+              ADITYA-X1
+            </h1>
+
+            <h2 class="hero-reveal hero-reveal-delay-2 font-label text-label-md uppercase tracking-[0.2em] text-secondary sm:text-label-lg">
+              A STUDENT ROCKET MISSION
+            </h2>
+
+            <p class="hero-reveal hero-reveal-delay-3 max-w-prose font-headline text-2xl leading-tight text-on-surface sm:text-3xl lg:text-4xl">
+              Exploring Aerospace. Inspiring Innovation.
+            </p>
+
+            <p class="hero-reveal hero-reveal-delay-4 max-w-[15rem] font-body text-body-md leading-relaxed text-on-surface-variant sm:max-w-2xl sm:text-body-lg">
+              An educational aerospace initiative by UNIZS Private Limited, introducing students to rocket science, engineering and space technology through practical learning experiences.
+            </p>
+
+            <p class="hero-reveal hero-reveal-delay-5 max-w-[15rem] font-body text-body-sm text-on-surface-variant sm:max-w-prose">
+              Rocket imagery is illustrative and does not depict a completed ADITYA-X1 launch.
+            </p>
+
+            <div class="hero-reveal hero-reveal-delay-6 flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="#overview" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex min-h-12 items-center justify-center gap-gutter-sm rounded border border-primary bg-primary px-gutter-lg py-3 font-body text-label-lg uppercase tracking-wider text-on-primary transition-colors duration-state-change hover:border-secondary hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span data-design-text-token="label-lg">EXPLORE THE MISSION</span>
+              </a>
+
+              <a href="#training" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex min-h-12 items-center justify-center gap-gutter-sm rounded border border-outline-variant bg-surface-container/70 px-gutter-lg py-3 font-body text-label-lg uppercase tracking-wider text-on-surface transition-colors duration-state-change hover:border-secondary hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                <span data-design-text-token="label-lg">STUDENT TRAINING</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Mission Telemetry & Countdown Bar -->
+          <div class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">LAUNCH COUNTDOWN</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">10:00 AM IST</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-gutter-sm text-center" id="countdown-grid">
+              <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm">
+                <div id="cd-days" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">17</div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">DAYS</div>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm">
+                <div id="cd-hours" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">12</div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">HRS</div>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm">
+                <div id="cd-mins" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">45</div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">MIN</div>
+              </div>
+              <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm">
+                <div id="cd-secs" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">00</div>
+                <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">SEC</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs border-t border-outline-variant">
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase block">DATE &amp; ASSEMBLY</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">19 Dec 2026 • 8:50 AM IST</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase block">LAUNCH VENUE</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">R. Pattanam, Rasipuram, TN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#overview" aria-label="Scroll to mission overview" class="absolute bottom-3 left-1/2 z-10 inline-flex -translate-x-1/2 flex-col items-center gap-1 font-label text-label-sm uppercase tracking-[0.16em] text-on-surface-variant transition-colors hover:text-secondary">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="hero-scroll-chevron text-xl leading-none" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- 2. MISSION OVERVIEW -->
+    <section id="overview" class="py-section border-b border-outline-variant" aria-labelledby="overview-title">
+      <div class="overview-shell max-w-7xl mx-auto px-gutter-xl flex flex-col gap-10 md:gap-14">
+        <div class="flex items-center justify-between gap-gutter-lg" data-overview-reveal>
+          <img src="aditya_x1_mission_website_desktop/unizs-logo-transparent.png" alt="UNIZS Private Limited" class="h-9 w-auto max-w-[42vw] object-contain object-left">
+          <span class="text-right font-label text-label-sm text-on-surface-variant uppercase tracking-wider sm:text-label-md">ADITYA-X1 <span class="text-primary">//</span> A STUDENT ROCKET MISSION</span>
+        </div>
+
+        <header class="mx-auto max-w-5xl flex flex-col items-center gap-gutter-md text-center" data-overview-reveal>
+          <span class="overview-kicker font-label text-label-md text-on-surface-variant uppercase tracking-[.2em]">UNIZS EDUCATIONAL SPACE INITIATIVE</span>
+          <h2 id="overview-title" class="overview-heading font-display font-bold uppercase text-on-surface">
+            MISSION <span class="overview-heading-accent">OVERVIEW</span>
+          </h2>
+          <p class="max-w-4xl font-body text-body-lg italic text-on-surface-variant text-pretty">
+            Bringing aerospace concepts closer to students through practical engineering, rocket science awareness and hands-on learning.
+          </p>
+        </header>
+
+        <div class="overview-main">
+          <figure class="overview-visual" data-overview-reveal>
+            <img src="aditya_x1_mission_website_desktop/public/images/aditya-x1-hero.png" alt="Illustrative ADITYA-X1 rocket launch concept; not a completed launch" class="overview-visual-image">
+            <figcaption class="overview-visual-label">MISSION VISUAL // CONCEPTUAL IMAGE · NOT A COMPLETED LAUNCH</figcaption>
+          </figure>
+
+          <div class="overview-intro" data-overview-reveal>
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">MISSION / ADITYA-X1</span>
+            <h3 class="mt-gutter-sm font-headline text-headline-lg text-on-surface text-balance">An educational student rocket mission by UNIZS Private Limited</h3>
+            <p class="mt-gutter-md font-body text-body-md leading-relaxed text-on-surface-variant text-pretty">
+              ADITYA-X1 brings rocket science and aerospace engineering concepts closer to students through practical STEM learning. The mission encourages students to explore engineering fundamentals, electronics and space technology.
+            </p>
+          </div>
+
+          <div class="overview-objectives-panel flex flex-col gap-gutter-md" data-overview-reveal>
+            <div class="flex items-center gap-gutter-md">
+              <span class="overview-objectives-label shrink-0 bg-primary px-4 py-2 font-label text-label-md font-semibold uppercase tracking-wider text-on-primary">MISSION OBJECTIVES</span>
+              <span class="h-px flex-1 bg-primary/60"></span>
+              <span class="material-symbols-outlined text-primary" aria-hidden="true">chevron_right</span>
+            </div>
+
+            <ol class="overview-objectives">
+              <li class="overview-objective" data-overview-reveal>
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined overview-objective-icon mt-0.5 text-3xl text-primary" aria-hidden="true">menu_book</span>
+                  <div>
+                    <span class="overview-objective-index font-label text-label-sm text-secondary">01.</span>
+                    <h4 class="overview-objective-title font-headline text-title-lg text-on-surface">LEARN</h4>
+                    <p class="mt-1 font-body text-body-sm leading-relaxed text-on-surface-variant">Introduce students to aerospace science and engineering fundamentals.</p>
+                  </div>
+                </div>
+              </li>
+              <li class="overview-objective" data-overview-reveal>
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined overview-objective-icon mt-0.5 text-3xl text-primary" aria-hidden="true">settings</span>
+                  <div>
+                    <span class="overview-objective-index font-label text-label-sm text-secondary">02.</span>
+                    <h4 class="overview-objective-title font-headline text-title-lg text-on-surface">BUILD</h4>
+                    <p class="mt-1 font-body text-body-sm leading-relaxed text-on-surface-variant">Encourage practical exposure to models, electronics and engineering concepts.</p>
+                  </div>
+                </div>
+              </li>
+              <li class="overview-objective" data-overview-reveal>
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined overview-objective-icon mt-0.5 text-3xl text-primary" aria-hidden="true">rocket_launch</span>
+                  <div>
+                    <span class="overview-objective-index font-label text-label-sm text-secondary">03.</span>
+                    <h4 class="overview-objective-title font-headline text-title-lg text-on-surface">EXPLORE</h4>
+                    <p class="mt-1 font-body text-body-sm leading-relaxed text-on-surface-variant">Develop curiosity about rockets, satellites and space technology.</p>
+                  </div>
+                </div>
+              </li>
+              <li class="overview-objective" data-overview-reveal>
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined overview-objective-icon mt-0.5 text-3xl text-primary" aria-hidden="true">lightbulb</span>
+                  <div>
+                    <span class="overview-objective-index font-label text-label-sm text-secondary">04.</span>
+                    <h4 class="overview-objective-title font-headline text-title-lg text-on-surface">INSPIRE</h4>
+                    <p class="mt-1 font-body text-body-sm leading-relaxed text-on-surface-variant">Promote student innovation, teamwork and scientific thinking.</p>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-lg border-t border-primary/40 pt-gutter-lg" data-overview-reveal>
+          <div class="flex flex-col gap-gutter-xs sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span class="font-label text-label-md text-primary uppercase tracking-widest">MISSION TIMELINE // EDUCATIONAL WORKFLOW</span>
+              <h3 class="mt-1 font-headline text-headline-md text-on-surface">From student preparation to mission learning</h3>
+              <p class="mt-1 font-body text-body-sm text-on-surface-variant">Illustrative workflow; not a record of completed events or mission results.</p>
+            </div>
+            <span class="font-label text-label-sm text-secondary uppercase tracking-wider">PLANNED ACTIVITY // 19 DEC 2026</span>
+          </div>
+
+          <ol class="overview-timeline-list">
+            <li class="overview-timeline-item" data-overview-reveal>
+              <span class="material-symbols-outlined overview-timeline-icon" aria-hidden="true">groups</span>
+              <span class="font-label text-label-sm text-secondary uppercase tracking-wider">01 // PREPARATION</span>
+              <h4 class="mt-1 font-body text-title-md text-on-surface">Student Training</h4>
+              <p class="mt-1 font-body text-body-sm text-on-surface-variant">Learn · Build · Prepare</p>
+            </li>
+            <li class="overview-timeline-item" data-overview-reveal>
+              <span class="material-symbols-outlined overview-timeline-icon" aria-hidden="true">campaign</span>
+              <span class="font-label text-label-sm text-secondary uppercase tracking-wider">02 // BRIEFING</span>
+              <h4 class="mt-1 font-body text-title-md text-on-surface">Mission Briefing</h4>
+              <p class="mt-1 font-body text-body-sm text-on-surface-variant">Scheduled for 09:30 AM IST</p>
+            </li>
+            <li class="overview-timeline-item" data-overview-reveal>
+              <span class="material-symbols-outlined overview-timeline-icon" aria-hidden="true">rocket_launch</span>
+              <span class="font-label text-label-sm text-primary uppercase tracking-wider">03 // PLANNED</span>
+              <h4 class="mt-1 font-body text-title-md text-on-surface">Rocket Launch</h4>
+              <p class="mt-1 font-body text-body-sm text-on-surface-variant">19 Dec · 10:00 AM IST · Rasipuram</p>
+            </li>
+            <li class="overview-timeline-item" data-overview-reveal>
+              <span class="material-symbols-outlined overview-timeline-icon" aria-hidden="true">query_stats</span>
+              <span class="font-label text-label-sm text-secondary uppercase tracking-wider">04 // LEARNING</span>
+              <h4 class="mt-1 font-body text-title-md text-on-surface">Data &amp; Analysis</h4>
+              <p class="mt-1 font-body text-body-sm text-on-surface-variant">Conceptual payload study and educational reflection.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ROCKET SYSTEMS (INTERACTIVE ARCHITECTURE) -->
+    <section id="systems" class="py-section border-b border-outline-variant" aria-labelledby="systems-title">
+      <div class="systems-shell max-w-7xl mx-auto px-4 md:px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="systems-topline flex items-center justify-between gap-gutter-md py-2" aria-label="Mission identity">
+          <img src="aditya_x1_mission_website_desktop/unizs-logo-transparent.png" alt="UNIZS Private Limited" class="h-9 w-auto max-w-[42vw] object-contain object-left">
+          <span class="text-right font-label text-label-sm text-on-surface-variant uppercase tracking-[.2em] sm:text-label-md">ADITYA-X1 <span class="text-primary">//</span> A STUDENT ROCKET MISSION</span>
+        </div>
+
+        <div class="systems-layout">
+          <div class="flex flex-col gap-gutter-lg" id="rocket-interactive-panel" data-model-type="procedural-concept" aria-label="Interactive ADITYA-X1 conceptual rocket experience">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="systems-eyebrow font-label text-label-sm uppercase tracking-wider">
+                <span class="material-symbols-outlined text-sm" aria-hidden="true">3d_rotation</span>
+                INTERACTIVE 3D EXPERIENCE
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="systems-title" class="font-display text-display-md text-on-surface uppercase">VEHICLE <span class="text-primary">ARCHITECTURE</span></h2>
+                <p class="font-headline text-headline-md italic text-on-surface">Explore. Rotate. Discover.</p>
+                <p class="font-body text-body-sm leading-relaxed text-on-surface-variant">
+                  Explore the ADITYA-X1 conceptual vehicle in an interactive 3D view. Rotate the model and inspect its illustrated architecture.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="systems-feature flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-2xl text-primary" aria-hidden="true">360</span>
+                <div>
+                  <h3 class="font-body text-title-md text-on-surface"><span class="text-primary">360°</span> Rotation</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Drag with mouse or touch to explore every angle.</p>
+                </div>
+              </div>
+              <div class="systems-feature flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-2xl text-primary" aria-hidden="true">back_hand</span>
+                <div>
+                  <h3 class="font-body text-title-md text-on-surface"><span class="text-primary">Hand</span> Gesture Control</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Optional local webcam control with palm and wrist movement.</p>
+                </div>
+              </div>
+              <div class="systems-feature flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-2xl text-primary" aria-hidden="true">view_in_ar</span>
+                <div>
+                  <h3 class="font-body text-title-md text-on-surface"><span class="text-primary">Detailed</span> Components</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Select an outlined component to highlight it on the conceptual model.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm border-t border-white/10 pt-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">HAND TRACKING</span>
+                <span class="flex items-center gap-2 font-label text-label-sm text-secondary uppercase">
+                  <span id="tracking-indicator" class="rocket-control-led" aria-hidden="true"></span>
+                  <strong id="tracking-state">STANDBY</strong>
+                </span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="activate-gesture-control" type="button" class="systems-control" disabled>
+                  <span class="material-symbols-outlined" aria-hidden="true">videocam</span>
+                  ENABLE CAMERA
+                </button>
+                <button id="deactivate-gesture-control" type="button" class="systems-control rocket-control-action" hidden>
+                  <span class="material-symbols-outlined" aria-hidden="true">videocam_off</span>
+                  STOP CAMERA
+                </button>
+                <div class="sr-only" aria-live="polite" id="gesture-state">OFF</div>
+              </div>
+              <span id="gesture-control-status" class="font-body text-body-sm text-on-surface-variant" role="status" aria-live="polite">Initializing the interactive 3D viewer…</span>
+              <details class="text-on-surface-variant">
+                <summary class="cursor-pointer font-label text-label-sm uppercase tracking-wider text-secondary">Gesture &amp; privacy details</summary>
+                <div class="mt-2 flex flex-col gap-2 font-body text-body-sm">
+                  <p>Open palm steers yaw and pitch; wrist rotation controls roll. A closed fist pauses steering.</p>
+                  <p>Camera frames are processed locally in this browser and are never recorded or uploaded.</p>
+                  <label for="gesture-sensitivity" class="font-label text-label-sm uppercase">Gesture sensitivity</label>
+                  <div class="flex items-center gap-3">
+                    <input id="gesture-sensitivity" type="range" min="0.5" max="2" step="0.1" value="1" class="w-36 accent-primary">
+                    <output id="gesture-sensitivity-value" for="gesture-sensitivity" class="font-label text-label-sm text-secondary">1.0×</output>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div class="systems-visual" aria-label="Interactive conceptual rocket viewer">
+            <div class="rocket-view-stage">
+              <div class="systems-earth-horizon" aria-hidden="true"></div>
+              <div class="systems-orbit" aria-hidden="true"></div>
+              <div class="systems-center-hud" aria-hidden="true"></div>
+              <div id="rocket-model-canvas"></div>
+              <div class="rocket-view-label">DRAG TO ROTATE <span aria-hidden="true">·</span> TOUCH ENABLED</div>
+              <div class="rocket-view-readout" aria-live="off">
+                <span>YAW <strong id="rocket-yaw-readout">000°</strong></span>
+                <span>PITCH <strong id="rocket-pitch-readout">000°</strong></span>
+                <span>ROLL <strong id="rocket-roll-readout">000°</strong></span>
+              </div>
+              <div id="rocket-render-status" class="rocket-render-status" role="status" hidden></div>
+              <div id="gesture-camera-preview" class="rocket-camera-preview" hidden>
+                <video id="gesture-camera-video" autoplay playsinline muted></video>
+                <span>LOCAL CAMERA · NO UPLOAD</span>
+              </div>
+              <span class="systems-model-note" id="systems-concept-label">CONCEPTUAL VEHICLE MODEL · NOT VERIFIED FLIGHT HARDWARE</span>
+            </div>
+            <div class="systems-controls" aria-label="3D model view controls">
+              <button id="rocket-zoom-out" type="button" class="systems-control" aria-label="Zoom out">
+                <span class="material-symbols-outlined" aria-hidden="true">remove</span> ZOOM
+              </button>
+              <button id="reset-rocket-orientation" type="button" class="systems-control">
+                <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span> RESET VIEW
+              </button>
+              <button id="rocket-zoom-in" type="button" class="systems-control" aria-label="Zoom in">
+                <span class="material-symbols-outlined" aria-hidden="true">add</span> ZOOM
+              </button>
+            </div>
+            <p class="mt-2 text-center font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <span id="rocket-render-badge" class="text-secondary">INITIALIZING WEBGL</span>
+              <span class="px-2 text-primary">/</span>Concept model
+            </p>
+          </div>
+
+          <aside class="systems-panel flex flex-col gap-gutter-md" aria-labelledby="systems-specifications-title">
+            <div>
+              <span class="font-label text-label-sm text-primary uppercase tracking-widest">ADITYA-X1 / CONFIGURATION</span>
+              <h3 id="systems-specifications-title" class="mt-1 font-headline text-headline-md text-on-surface">KEY SPECIFICATIONS</h3>
+              <p class="mt-1 font-body text-body-sm leading-relaxed text-on-surface-variant">Only conceptual architecture labels are available here. No verified vehicle dimensions or performance figures are published.</p>
+            </div>
+            <div class="border-y border-primary/40 py-2">
+              <p class="font-label text-label-sm text-secondary uppercase tracking-wider">CONCEPTUAL COMPONENTS</p>
+              <button type="button" class="systems-component flex items-center gap-3 font-body text-body-sm text-on-surface" data-model-component="nose">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">north</span>
+                <span><strong class="block font-medium">Nose cone</strong><span class="text-on-surface-variant">Conceptual forward fairing</span></span>
+              </button>
+              <button type="button" class="systems-component flex items-center gap-3 font-body text-body-sm text-on-surface" data-model-component="payload">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">inventory_2</span>
+                <span><strong class="block font-medium">Payload &amp; recovery bay</strong><span class="text-on-surface-variant">Illustrative subsystem zone</span></span>
+              </button>
+              <button type="button" class="systems-component flex items-center gap-3 font-body text-body-sm text-on-surface" data-model-component="avionics">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">memory</span>
+                <span><strong class="block font-medium">Avionics &amp; payload</strong><span class="text-on-surface-variant">Conceptual electronics section</span></span>
+              </button>
+              <button type="button" class="systems-component flex items-center gap-3 font-body text-body-sm text-on-surface" data-model-component="propulsion">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">rocket_launch</span>
+                <span><strong class="block font-medium">Propulsion stage &amp; fins</strong><span class="text-on-surface-variant">Illustrative lower assembly</span></span>
+              </button>
+              <p id="systems-component-status" class="mt-3 min-h-8 font-body text-body-sm text-secondary" role="status" aria-live="polite">Select a component to highlight its conceptual model geometry.</p>
+            </div>
+            <p class="font-label text-label-sm leading-relaxed text-on-surface-variant">MODEL STATUS // EDUCATIONAL CONCEPT ONLY · COMPONENT LABELS DO NOT VERIFY COMPLETED FLIGHT HARDWARE.</p>
+          </aside>
+        </div>
+
+        <details id="rocket-schematic-details" class="border-t border-outline-variant pt-gutter-md">
+          <summary class="flex cursor-pointer items-center justify-between gap-2 font-label text-label-md text-on-surface-variant uppercase">
+            <span>View Conceptual Reference Schematic // AX1-Airframe-V1</span>
+            <span class="text-primary" aria-hidden="true">+</span>
+          </summary>
+          <div class="mt-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface-variant uppercase">SCHEMATIC // AX1-AIRFRAME-V1</span>
+              <span class="font-label text-label-md text-primary uppercase">CONCEPTUAL SUBSYSTEM SEPARATION</span>
+            </div>
+            <svg viewBox="0 0 720 260" class="w-full h-auto" role="img" aria-label="Conceptual ADITYA-X1 rocket architecture schematic showing nose cone, payload and recovery bay, avionics, propulsion stage, and fins">
+              <line x1="20" y1="130" x2="700" y2="130" stroke="#3E3530" stroke-width="1" stroke-dasharray="4 4"></line>
+              <path d="M80 130 Q120 92 170 92 L170 168 Q120 168 80 130 Z" fill="#101014" stroke="#F47724" stroke-width="2"></path>
+              <rect x="170" y="92" width="130" height="76" fill="#101014" stroke="#8B7E77" stroke-width="1.5"></rect>
+              <rect x="300" y="92" width="130" height="76" fill="#181617" stroke="#F4C16B" stroke-width="1.5"></rect>
+              <rect x="430" y="92" width="170" height="76" fill="#101014" stroke="#8B7E77" stroke-width="1.5"></rect>
+              <polygon points="540,92 600,54 600,92" fill="#101014" stroke="#F47724" stroke-width="1.5"></polygon>
+              <polygon points="540,168 600,206 600,168" fill="#101014" stroke="#F47724" stroke-width="1.5"></polygon>
+              <polygon points="600,104 628,96 628,164 600,156" fill="#181617" stroke="#F4C16B" stroke-width="1.5"></polygon>
+              <text x="125" y="138" fill="#FFFFFF" font-size="11" font-family="Spline Sans Mono, monospace" text-anchor="middle">NOSE CONE</text>
+              <text x="235" y="138" fill="#B8B8B8" font-size="10" font-family="Spline Sans Mono, monospace" text-anchor="middle">PAYLOAD / RECOVERY</text>
+              <text x="365" y="138" fill="#F4C16B" font-size="10" font-family="Spline Sans Mono, monospace" text-anchor="middle">AVIONICS / PAYLOAD</text>
+              <text x="515" y="138" fill="#B8B8B8" font-size="10" font-family="Spline Sans Mono, monospace" text-anchor="middle">PROPULSION</text>
+            </svg>
+            <p class="font-body text-body-sm text-on-surface-variant">Conceptual engineering schematic illustrating subsystem separation; not a representation of completed flight hardware.</p>
+          </div>
+        </details>
+
+        <nav class="systems-bottom-nav" aria-label="Mission section navigation">
+          <a class="systems-nav-link" href="#overview"><span class="material-symbols-outlined" aria-hidden="true">space_dashboard</span>Mission Overview</a>
+          <a class="systems-nav-link" href="#systems" aria-current="location"><span class="material-symbols-outlined text-primary" aria-hidden="true">rocket_launch</span>Vehicle Architecture</a>
+          <a class="systems-nav-link" href="#event"><span class="material-symbols-outlined" aria-hidden="true">event</span>Mission Timeline</a>
+          <a class="systems-nav-link" href="#training"><span class="material-symbols-outlined" aria-hidden="true">groups</span>Student Training</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 4. SCIENTIFIC PAYLOAD -->
+    <section id="payload" class="py-section bg-surface-container border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">03 // SCIENTIFIC PAYLOAD</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface text-balance">
+            Student Electronics &amp; Flight Telemetry Learning
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            The ADITYA-X1 conceptual payload architecture introduces students to microcontrollers, atmospheric sensors, motion tracking and wireless telemetry through educational demonstrations.
+          </p>
+
+          <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">memory</span>
+              <div>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface block">Microcontroller Flight Computer</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Coordinates sensor polling, timestamping, and onboard logging.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-title-md mt-0.5" aria-hidden="true">sensors</span>
+              <div>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface block">Barometric &amp; Inertial Sensing</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tracks pressure-based altitude profile and 3-axis acceleration.</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">cell_tower</span>
+              <div>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface block">GPS &amp; Ground Telemetry Link</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Relays position and status packets to the student ground station.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">CONCEPTUAL PAYLOAD ARCHITECTURE</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">DATA FLOW</span>
+          </div>
+
+          <!-- Clean Conceptual Payload Block Diagram -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md py-gutter-md">
+            <div class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">INPUT // SENSORS</span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Barometer + IMU</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pressure, temperature, and orientation telemetry</span>
+            </div>
+            <div class="bg-surface-container border border-primary rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">CORE // MCU</span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Flight Controller</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Packetizes sensor frames &amp; writes onboard log</span>
+            </div>
+            <div class="bg-surface-container border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">DOWNLINK // RF</span>
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Ground Station</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Live laptop telemetry &amp; GPS recovery coordinates</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZjHCk2aBtjiI_3la_C4kLaVvYaA_yHvmt9xaeiZQbZY5K_jg27I4GTZu62SPvhfmJQ7FZNPy99YShSQ6ZQnQF1a5QxpOItjmxut4XPr-mKOBXEnXyN2K7APJ5vM_fVhaoB2dKPBfJwzEhLOhFsLkIJ67B4d0vcWb5ekx8OyihcVUyevUSJ4SQkHLGjJpJh_0bFscodJTLga5RsJhaEAptHuY-GYu7HYKE31KLQ3UeFfT3vp_s7hqpHwEo" alt="Mentor assembling GPS and breadboard payload electronics" class="w-full h-44 object-cover rounded border border-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDm2as7eEMGeJnlaxhHLovZCzuQ3cwkNtgIKvzSiyI8BTJdA1ilreR8YoO5FYu6c8Cl962o1v6iNTeWtwGbRh-qQfWVP1nL8DiYWjzouhXWoo2WXRb2qMXK9FVoELoqzhplRFx1zlo0DVxUXGdeVpiaH7ZFtaUqPz-fsYtJ0C28Cvhi9V2kDGU0m--2FoBOMwYnHYJ3l7kz1khzbGlSQvI_kJHXkhFbdEKVwRfIjLf4fAFK-6wkTl796mHr" alt="Students inspecting telemetry circuit diagrams on laptop" class="w-full h-44 object-cover rounded border border-outline-variant">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MISSION EVENT & DIGITAL MISSION PASS -->
+    <section id="event" class="py-section bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">04 // MISSION EVENT</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">
+            Mission Schedule &amp; Venue
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            The current ADITYA-X1 mission timeline lists a briefing and planned launch activity in R. Pattanam, Rasipuram.
+          </p>
+
+          <div class="border border-outline-variant rounded-md divide-y divide-outline-variant bg-surface-container">
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface block">Gate &amp; Pass Check-In</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">R. Pattanam, Rasipuram, Tamil Nadu</span>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-secondary tabular-nums">08:50 AM IST</span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface block">Mission Briefing &amp; Student Showcase</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">UNIZS Private Limited educational mission</span>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-secondary tabular-nums">09:30 AM IST</span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-md bg-surface-container-high">
+              <div>
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface block">ADITYA-X1 Rocket Launch</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary">Planned mission milestone</span>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">10:00 AM IST</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADITYA-X1 Digital Mission Pass -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
+          <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md">
+            <div class="flex items-center justify-between mb-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">MISSION ORGANIZER</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">ADITYA-X1 DIGITAL PASS</span>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">UNIZS Private Limited</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">An Educational Rocket Mission by UNIZS Private Limited</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. STUDENT TRAINING -->
+    <section id="training" class="py-section border-b border-outline-variant" aria-labelledby="training-title">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="training-layout">
+          <div class="flex flex-col justify-center gap-gutter-lg">
+            <span class="training-kicker font-label text-label-sm uppercase tracking-widest">STUDENT PROGRAM</span>
+            <h2 id="training-title" class="training-heading font-display font-bold text-on-surface">STUDENT TRAINING <span>&amp; GALLERY</span></h2>
+            <p class="font-headline text-headline-md italic text-on-surface">Learn. Build. Launch.</p>
+            <p class="max-w-xl font-body text-body-md leading-relaxed text-on-surface-variant">Hands-on educational activities introducing students to rocket science, satellite technology and aerospace engineering through practical learning experiences.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-lg">
+              <div class="training-feature"><span class="training-feature-icon material-symbols-outlined" aria-hidden="true">school</span><div><h3 class="font-body text-title-md text-on-surface">Expert Training</h3><p class="font-body text-body-sm text-on-surface-variant">Guided aerospace learning</p></div></div>
+              <div class="training-feature"><span class="training-feature-icon material-symbols-outlined" aria-hidden="true">build</span><div><h3 class="font-body text-title-md text-on-surface">Hands-on Experiments</h3><p class="font-body text-body-sm text-on-surface-variant">Practical electronics</p></div></div>
+              <div class="training-feature"><span class="training-feature-icon material-symbols-outlined" aria-hidden="true">rocket_launch</span><div><h3 class="font-body text-title-md text-on-surface">STEM Workshops</h3><p class="font-body text-body-sm text-on-surface-variant">Science and engineering</p></div></div>
+              <div class="training-feature"><span class="training-feature-icon material-symbols-outlined" aria-hidden="true">groups</span><div><h3 class="font-body text-title-md text-on-surface">Student Innovation</h3><p class="font-body text-body-sm text-on-surface-variant">Ideas through practice</p></div></div>
+            </div>
+          </div>
+          <figure class="training-featured" id="training-featured">
+            <img class="training-featured-image" src="aditya_x1_mission_website_desktop/public/images/training/student-electronics-lab.jpeg" alt="Students participating in hands-on electronics training">
+            <div class="training-image-fallback">Training photograph<br>currently unavailable</div>
+            <figcaption class="training-featured-overlay"><span class="font-label text-label-sm text-primary uppercase tracking-wider">FEATURED ACTIVITY</span><p class="mt-1 font-headline text-title-lg text-on-surface">Student Training &amp; Aerospace Learning</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. UNIZS EDUCATIONAL ACTIVITIES -->
+    <section id="team" class="py-section bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">06 // UNIZS INITIATIVE</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">
+            UNIZS Educational &amp; Technical Activities
+          </h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start gap-gutter-lg">
+          <img src="aditya_x1_mission_website_desktop/unizs-logo-transparent.png" alt="UNIZS Private Limited" class="w-40 h-24 shrink-0 object-contain">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">MISSION ORGANIZER</span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">UNIZS Private Limited</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Technology, Research &amp; Space Innovation Company</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              An Educational Rocket Mission by UNIZS Private Limited, supporting student learning in aerospace, STEM and emerging engineering fields.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">LEARNING AREA 04</span>
+            <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Satellite Technology Awareness</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Educational introductions to satellites, their technologies and applications.</p>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">LEARNING AREA 05</span>
+            <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Electronics &amp; Hardware Demonstrations</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Practical demonstrations that introduce electronic components, circuits and engineering hardware.</p>
+          </div>
+          <div class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">LEARNING AREA 06</span>
+            <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Student Research &amp; Innovation</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Encouraging curiosity, investigation and student-led exploration of emerging technologies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MISSION GALLERY -->
+    <section id="gallery" class="py-section border-b border-outline-variant" aria-labelledby="gallery-title">
+      <div class="gallery-shell max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="gallery-bar">
+          <span class="font-label text-label-md text-primary uppercase tracking-widest">OUR TRAINING GALLERY</span>
+          <span class="ml-auto font-label text-label-sm text-on-surface-variant uppercase tracking-wider">STUDENT ACTIVITIES</span>
+          <button id="gallery-prev" type="button" class="gallery-control" aria-label="Previous gallery photo"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+          <button id="gallery-next" type="button" class="gallery-control" aria-label="Next gallery photo"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+        </div>
+        <h2 id="gallery-title" class="sr-only">Student Training Gallery</h2>
+
+        <div id="training-gallery-track" class="gallery-track" aria-label="Student training photo gallery" tabindex="0">
+          <button type="button" class="gallery-item" data-gallery-src="aditya_x1_mission_website_desktop/public/images/training/student-electronics-lab.jpeg" aria-label="Expand Hands-on Electronics photo">
+            <img class="gallery-image" src="aditya_x1_mission_website_desktop/public/images/training/student-electronics-lab.jpeg" alt="Students participating in hands-on electronics training">
+            <span class="gallery-caption">Hands-on Electronics</span><span class="gallery-fallback">Training photograph unavailable</span>
+          </button>
+          <button type="button" class="gallery-item" data-gallery-src="aditya_x1_mission_website_desktop/public/images/training/student-aerospace-learning.jpeg" aria-label="Expand Aerospace Learning photo">
+            <img class="gallery-image" src="aditya_x1_mission_website_desktop/public/images/training/student-aerospace-learning.jpeg" alt="Students working on an aerospace learning activity">
+            <span class="gallery-caption">Aerospace Learning</span><span class="gallery-fallback">Training photograph unavailable</span>
+          </button>
+          <button type="button" class="gallery-item" data-gallery-src="aditya_x1_mission_website_desktop/public/images/training/student-classroom-hands-on.jpeg" aria-label="Expand Educational Activities photo">
+            <img class="gallery-image" src="aditya_x1_mission_website_desktop/public/images/training/student-classroom-hands-on.jpeg" alt="Students participating in a classroom hands-on learning activity">
+            <span class="gallery-caption">Educational Activities</span><span class="gallery-fallback">Training photograph unavailable</span>
+          </button>
+          <button type="button" class="gallery-item" data-gallery-src="aditya_x1_mission_website_desktop/public/images/training/student-electronics-lab.jpeg" aria-label="Expand Rocket Model Workshop photo">
+            <img class="gallery-image" src="aditya_x1_mission_website_desktop/public/images/training/student-electronics-lab.jpeg" alt="Students participating in hands-on electronics and model learning">
+            <span class="gallery-caption">Rocket Model Workshop</span><span class="gallery-fallback">Training photograph unavailable</span>
+          </button>
+          <button type="button" class="gallery-item" data-gallery-src="aditya_x1_mission_website_desktop/public/images/training/student-aerospace-learning.jpeg" aria-label="Expand Student Training photo">
+            <img class="gallery-image" src="aditya_x1_mission_website_desktop/public/images/training/student-aerospace-learning.jpeg" alt="Students engaged in an aerospace learning activity">
+            <span class="gallery-caption">Student Training</span><span class="gallery-fallback">Training photograph unavailable</span>
+          </button>
+        </div>
+
+        <div class="flex justify-center">
+          <button id="gallery-view-more" type="button" class="inline-flex min-h-11 items-center justify-center gap-2 border border-primary bg-surface/40 px-gutter-lg py-2.5 font-label text-label-md uppercase tracking-wider text-on-surface hover:bg-primary hover:text-on-primary transition-colors">VIEW MORE PHOTOS <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></button>
+        </div>
+      </div>
+    </section>
+
+  <div id="training-gallery-lightbox" role="dialog" aria-modal="true" aria-label="Expanded training photo" aria-hidden="true">
+    <div class="lightbox-shell">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close expanded photo"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      <img id="lightbox-image" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+    <!-- 9. REGISTRATION & INTERACTIVE PASS PREVIEW -->
+    <section id="register" class="py-section bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">08 // REGISTRATION</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">
+          Register for Mission Pass Preview
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Enter your details below to preview your ADITYA-X1 Digital Mission Pass in this browser.
+          </p>
+
+          <form id="mission-registration-form" class="bg-surface-container border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Full Name</span>
+              <input id="reg-name" type="text" required placeholder="e.g., Vignesh K." class="w-full px-gutter-md py-3 bg-surface-container-low text-on-surface placeholder-outline border border-outline-variant rounded font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Attendee Role</span>
+                <select id="reg-role" class="w-full px-gutter-md py-3 bg-surface-container-low text-on-surface border border-outline-variant rounded font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="Student">Student</option>
+                  <option value="Parent / Guardian">Parent / Guardian</option>
+                  <option value="Educator">Educator</option>
+                  <option value="Guest Observer">Guest Observer</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Contact Email or Phone</span>
+                <input id="reg-contact" type="text" required placeholder="name@example.com" class="w-full px-gutter-md py-3 bg-surface-container-low text-on-surface placeholder-outline border border-outline-variant rounded font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">Organization (optional)</span>
+              <input id="reg-organization" type="text" placeholder="Organization name" class="w-full px-gutter-md py-3 bg-surface-container-low text-on-surface placeholder-outline border border-outline-variant rounded font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <button type="submit" data-component-id="button-form-submit" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 bg-primary text-on-primary font-body text-label-lg uppercase tracking-wider rounded border border-primary hover:bg-secondary hover:border-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">GENERATE PASS</span>
+            </button>
+
+            <p id="reg-status" role="status" class="hidden font-body text-body-sm text-success pt-gutter-xs"></p>
+          </form>
+        </div>
+
+        <!-- Live Registration Preview + Original Pass Reference -->
+        <div id="pass-preview-panel" class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div id="live-pass-card" class="bg-surface-container border border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <span id="preview-card-label" data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">LIVE DIGITAL PASS PREVIEW</span>
+              <span id="preview-pass-id" data-design-text-token="label-md" class="font-label text-label-md text-secondary tabular-nums">AX1-UZ-LALINRA</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase block">PASS HOLDER</span>
+                <span id="preview-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface uppercase">VIGNESH</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase block">ROLE</span>
+                <span id="preview-role" data-design-text-token="title-md" class="font-body text-title-md text-secondary">Student</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase block">MISSION</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">ADITYA-X1 Students&#39; Rocket Mission</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase block">ORGANIZER</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">UNIZS Private Limited</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase block">DATE &amp; EVENT</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">19 December 2026</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant block">Begins 9:30 AM IST · Launch 10:00 AM IST</span>
+              </div>
+              <div class="col-span-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase block">VENUE</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">R. Pattanam, Rasipuram, Tamil Nadu</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="pass-reference-template" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ -->
+    <section id="faq" class="py-section bg-surface-container border-b border-outline-variant">
+      <div class="max-w-4xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">09 // FREQUENTLY ASKED QUESTIONS</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">
+            Mission Day Information
+          </h2>
+        </div>
+
+        <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-outline-variant border-y border-outline-variant">
+          <details class="group py-gutter-md" open>
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-on-surface hover:text-primary transition-colors duration-state-change">
+              <span data-design-text-token="title-md">What time should attendees arrive at the launch venue?</span>
+              <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-sm pr-8">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                The current mission schedule lists check-in at 8:50 AM IST in R. Pattanam, Rasipuram, a briefing at 9:30 AM IST and a planned launch milestone at 10:00 AM IST.
+              </p>
+            </div>
+          </details>
+
+          <details class="group py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-on-surface hover:text-primary transition-colors duration-state-change">
+              <span data-design-text-token="title-md">Who is organizing the ADITYA-X1 Students&#39; Rocket Mission?</span>
+              <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-sm pr-8">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                ADITYA-X1 is an educational rocket mission by UNIZS Private Limited. Rocket imagery on this page is illustrative and does not document a completed launch.
+              </p>
+            </div>
+          </details>
+
+          <details class="group py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-on-surface hover:text-primary transition-colors duration-state-change">
+              <span data-design-text-token="title-md">Can I generate an ADITYA-X1 digital mission pass?</span>
+              <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-sm pr-8">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Yes. Enter attendee details to generate a digital pass preview in this browser. The preview does not confirm event registration or attendance.
+              </p>
+            </div>
+          </details>
+
+          <details class="group py-gutter-md">
+            <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-body text-title-md text-on-surface hover:text-primary transition-colors duration-state-change">
+              <span data-design-text-token="title-md">What do students learn during the pre-launch training?</span>
+              <span class="material-symbols-outlined text-primary transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-gutter-sm pr-8">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Activities introduce students to aerospace, rocket science, electronics, satellite technology and emerging engineering fields.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" aria-labelledby="leadership-title">
+      <div class="leadership-shell">
+        <header class="leadership-heading" data-leadership-reveal>
+          <span class="leadership-kicker">UNIZS PRIVATE LIMITED</span>
+          <h2 id="leadership-title" class="leadership-title">OUR LEADERSHIP</h2>
+          <p class="leadership-tagline">Driven by Vision. United by Innovation.</p>
+          <p class="leadership-intro">Meet the leadership team behind UNIZS, bringing together vision, innovation and execution across technology, research and space initiatives.</p>
+        </header>
+
+        <div class="leadership-grid">
+          <article class="leadership-card" data-leadership-reveal>
+            <figure class="leadership-portrait">
+              <img src="aditya_x1_mission_website_desktop/public/images/leadership/m-vignesh-velan.webp" alt="M Vignesh Velan" loading="lazy" decoding="async">
+            </figure>
+            <div class="leadership-profile">
+              <h3 class="leadership-name">M VIGNESH VELAN</h3>
+              <p class="leadership-role">FOUNDER</p>
+              <p class="leadership-description">Leading the vision and strategic direction of UNIZS, driving innovation across technology, research and space initiatives. Focused on transforming ambitious ideas into meaningful engineering opportunities.</p>
+            </div>
+          </article>
+
+          <article class="leadership-card leadership-card--subasree" data-leadership-reveal>
+            <figure class="leadership-portrait">
+              <img src="aditya_x1_mission_website_desktop/public/images/leadership/v-subasree.webp" alt="V Subasree" loading="lazy" decoding="async">
+            </figure>
+            <div class="leadership-profile">
+              <h3 class="leadership-name">V SUBASREE</h3>
+              <p class="leadership-role">CO-FOUNDER</p>
+              <p class="leadership-description">Contributing to the growth and vision of UNIZS through collaboration, innovation and forward-thinking initiatives. Passionate about encouraging creativity and shaping opportunities for future technology leaders.</p>
+            </div>
+          </article>
+
+          <article class="leadership-card" data-leadership-reveal>
+            <figure class="leadership-portrait">
+              <img src="aditya_x1_mission_website_desktop/public/images/leadership/s-chinnappan.webp" alt="S Chinnappan" loading="lazy" decoding="async">
+            </figure>
+            <div class="leadership-profile">
+              <h3 class="leadership-name">S CHINNAPPAN</h3>
+              <p class="leadership-role">MANAGER</p>
+              <p class="leadership-description">Coordinating execution, organizational development and operational initiatives at UNIZS. Focused on bringing ideas, people and technology together to support the company's mission.</p>
+            </div>
+          </article>
+        </div>
+
+        <p class="leadership-manifesto">INNOVATION <span aria-hidden="true">&bull;</span> EDUCATION <span aria-hidden="true">&bull;</span> SPACE FOR A BETTER TOMORROW</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-surface py-12">
+    <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center border-b border-outline-variant pb-gutter-xl">
+        <div class="md:col-span-6 flex items-center gap-gutter-md">
+          <img src="aditya_x1_mission_website_desktop/unizs-logo-transparent.png" alt="UNIZS Private Limited" class="h-12 w-auto object-contain">
+        </div>
+
+        <div class="md:col-span-6 flex flex-col md:items-end gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface uppercase">ADITYA-X1 STUDENTS&#39; ROCKET MISSION</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">R. Pattanam, Rasipuram, Tamil Nadu • 19 December 2026</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          © 2026 UNIZS Private Limited
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-secondary uppercase">
+          TECHNOLOGY, RESEARCH &amp; SPACE INNOVATION COMPANY
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="pass-launch-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pass-overlay-title" tabindex="-1" hidden>
+    <h2 id="pass-overlay-title" class="sr-only">ADITYA-X1 mission pass generation</h2>
+    <p id="pass-launch-status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <div id="launch-stage" class="launch-stage" aria-hidden="true">
+      <div class="launch-camera">
+        <div class="launch-caption launch-caption-top">ADITYA-X1 // MISSION PASS</div>
+        <div class="launch-horizon"></div>
+        <div class="launch-pad"></div>
+        <div class="launch-smoke"></div>
+        <span class="launch-particle"></span>
+        <span class="launch-particle"></span>
+        <span class="launch-particle"></span>
+        <span class="launch-particle"></span>
+        <span class="launch-particle"></span>
+        <svg class="launch-vehicle" viewBox="0 0 160 440" role="img" aria-label="ADITYA-X1 launch vehicle">
+          <defs>
+            <linearGradient id="launch-hull" x1="0" x2="1">
+              <stop offset="0" stop-color="#7b858b"></stop>
+              <stop offset=".22" stop-color="#e4e9e9"></stop>
+              <stop offset=".5" stop-color="#aab3b7"></stop>
+              <stop offset=".82" stop-color="#f4f4ef"></stop>
+              <stop offset="1" stop-color="#6b747a"></stop>
+            </linearGradient>
+            <linearGradient id="launch-nose" x1="0" x2="1">
+              <stop offset="0" stop-color="#9ca6aa"></stop>
+              <stop offset=".5" stop-color="#f4f4ef"></stop>
+              <stop offset="1" stop-color="#737d82"></stop>
+            </linearGradient>
+            <linearGradient id="launch-flame" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff8e9"></stop>
+              <stop offset=".42" stop-color="#ffd18a"></stop>
+              <stop offset="1" stop-color="#f47724" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="launch-flame-core" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"></stop>
+              <stop offset=".62" stop-color="#fff3d4"></stop>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <g class="launch-flame">
+            <path class="launch-flame-outer" d="M67 294 C65 331 70 370 80 414 C90 370 95 331 93 294 Z" fill="url(#launch-flame)"></path>
+            <path class="launch-flame-core" d="M73 294 C74 326 77 350 80 374 C83 350 86 326 87 294 Z" fill="url(#launch-flame-core)"></path>
+          </g>
+          <g class="launch-vehicle-shell" stroke="#31383b" stroke-width="1.5">
+            <path d="M56 104 C56 71 69 40 80 14 C91 40 104 71 104 104 L104 286 L56 286 Z" fill="url(#launch-hull)"></path>
+            <path d="M80 14 C69 42 60 67 58 96 L102 96 C100 67 91 42 80 14 Z" fill="url(#launch-nose)"></path>
+            <path d="M56 236 L33 277 L56 268 Z" fill="#6b747a"></path>
+            <path d="M104 236 L127 277 L104 268 Z" fill="#6b747a"></path>
+            <rect x="61" y="112" width="38" height="5" rx="1" fill="#252a2d"></rect>
+            <rect x="61" y="183" width="38" height="4" fill="#f4c16b" stroke="none"></rect>
+            <line x1="56" y1="216" x2="104" y2="216" stroke="#515b60"></line>
+            <rect x="64" y="231" width="32" height="38" fill="#3e4549"></rect>
+            <path d="M69 286 L91 286 L96 310 L64 310 Z" fill="#42494c"></path>
+            <path d="M74 302 L86 302 L90 314 L70 314 Z" fill="#181a1b"></path>
+          </g>
+        </svg>
+        <div class="launch-caption launch-caption-bottom">FLIGHT SEQUENCE // IGNITION</div>
+      </div>
+    </div>
+
+    <div class="launch-flash" aria-hidden="true"></div>
+
+    <div id="pass-final-view" class="pass-final-view" tabindex="-1" hidden>
+      <div class="pass-reveal-shell">
+        <div id="pass-card-slot"></div>
+        <div class="pass-final-actions">
+          <button id="download-pass" type="button" class="inline-flex items-center justify-center px-gutter-lg py-3 bg-primary text-on-primary font-body text-label-lg uppercase tracking-wider rounded border border-primary hover:bg-secondary hover:border-secondary transition-colors duration-state-change">
+            DOWNLOAD PASS
+          </button>
+          <button id="generate-another-pass" type="button" class="inline-flex items-center justify-center px-gutter-lg py-3 bg-surface-container text-on-surface font-body text-label-lg uppercase tracking-wider rounded border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change">
+            GENERATE ANOTHER PASS
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Live countdown to 19 Dec 2026 10:00 AM IST
+      var target = new Date('2026-12-19T10:00:00+05:30').getTime();
+      function updateCountdown() {
+        var now = Date.now();
+        var diff = Math.max(0, target - now);
+        var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        var mins = Math.floor((diff / (1000 * 60)) % 60);
+        var secs = Math.floor((diff / 1000) % 60);
+        var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+        var dEl = document.getElementById('cd-days');
+        var hEl = document.getElementById('cd-hours');
+        var mEl = document.getElementById('cd-mins');
+        var sEl = document.getElementById('cd-secs');
+        if (dEl) dEl.textContent = pad(days);
+        if (hEl) hEl.textContent = pad(hours);
+        if (mEl) mEl.textContent = pad(mins);
+        if (sEl) sEl.textContent = pad(secs);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Interactive Digital Pass Generation
+      var form = document.getElementById('mission-registration-form');
+      if (form) {
+        var submitButton = form.querySelector('button[type="submit"]');
+        var nameInput = document.getElementById('reg-name');
+        var passPreviewPanel = document.getElementById('pass-preview-panel');
+        var livePassCard = document.getElementById('live-pass-card');
+        var referenceTemplate = document.getElementById('pass-reference-template');
+        var previewCardLabel = document.getElementById('preview-card-label');
+        var originalPreviewLabel = previewCardLabel.textContent;
+        var overlay = document.getElementById('pass-launch-overlay');
+        var launchStage = document.getElementById('launch-stage');
+        var launchFlash = overlay.querySelector('.launch-flash');
+        var launchStatus = document.getElementById('pass-launch-status');
+        var finalPassView = document.getElementById('pass-final-view');
+        var passCardSlot = document.getElementById('pass-card-slot');
+        var launchTimers = [];
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function clearLaunchTimers() {
+          launchTimers.forEach(function (timer) { window.clearTimeout(timer); });
+          launchTimers = [];
+        }
+
+        function setBackgroundInert(isInert) {
+          [document.querySelector('header'), document.querySelector('main'), document.querySelector('footer')].forEach(function (element) {
+            if (!element) return;
+            element.inert = isInert;
+            if (isInert) {
+              element.setAttribute('aria-hidden', 'true');
+            } else {
+              element.removeAttribute('aria-hidden');
+            }
+          });
+        }
+
+        function revealPass() {
+          clearLaunchTimers();
+          overlay.classList.remove('is-launching');
+          launchStage.hidden = true;
+          previewCardLabel.textContent = 'OFFICIAL DIGITAL MISSION PASS';
+          passCardSlot.appendChild(livePassCard);
+          finalPassView.hidden = false;
+          overlay.classList.add('pass-visible');
+          launchStatus.textContent = 'Your ADITYA-X1 digital mission pass is ready.';
+          window.requestAnimationFrame(function () { finalPassView.focus(); });
+        }
+
+        function restoreRegistration() {
+          clearLaunchTimers();
+          overlay.classList.remove('is-launching', 'flash-active', 'pass-visible');
+          overlay.hidden = true;
+          overlay.setAttribute('aria-hidden', 'true');
+          launchStage.hidden = false;
+          launchFlash.classList.remove('flash-active');
+          finalPassView.hidden = true;
+          previewCardLabel.textContent = originalPreviewLabel;
+          passPreviewPanel.insertBefore(livePassCard, referenceTemplate);
+          passPreviewPanel.hidden = false;
+          form.hidden = false;
+          submitButton.disabled = false;
+          document.documentElement.classList.remove('pass-experience-open');
+          document.body.classList.remove('pass-experience-open');
+          launchStatus.textContent = '';
+          setBackgroundInert(false);
+          nameInput.focus();
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (submitButton.disabled) return;
+
+          var passHolder = nameInput.value.trim() || 'VIGNESH';
+          var roleInput = document.getElementById('reg-role').value;
+          var cleanCode = passHolder.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 7) || 'PASS01';
+          document.getElementById('preview-name').textContent = passHolder.toUpperCase();
+          document.getElementById('preview-role').textContent = roleInput;
+          document.getElementById('preview-pass-id').textContent = 'AX1-UZ-' + cleanCode;
+          var statusEl = document.getElementById('reg-status');
+          statusEl.textContent = 'Pass preview generated for ' + passHolder + '.';
+          statusEl.classList.remove('hidden');
+
+          submitButton.disabled = true;
+          form.hidden = true;
+          passPreviewPanel.hidden = true;
+          document.documentElement.classList.add('pass-experience-open');
+          document.body.classList.add('pass-experience-open');
+          setBackgroundInert(true);
+          overlay.hidden = false;
+          overlay.setAttribute('aria-hidden', 'false');
+          overlay.classList.add('is-launching');
+          launchStage.hidden = false;
+          finalPassView.hidden = true;
+          launchFlash.classList.remove('flash-active');
+          launchStatus.textContent = 'ADITYA-X1 launch sequence initiated.';
+          overlay.focus();
+
+          if (reduceMotion) {
+            revealPass();
+            return;
+          }
+
+          launchTimers.push(window.setTimeout(function () {
+            overlay.classList.add('flash-active');
+          }, 3000));
+          launchTimers.push(window.setTimeout(revealPass, 3500));
+        });
+
+        document.getElementById('download-pass').addEventListener('click', function () {
+          var passClone = livePassCard.cloneNode(true);
+          var sourceElements = [livePassCard].concat(Array.prototype.slice.call(livePassCard.querySelectorAll('*')));
+          var cloneElements = [passClone].concat(Array.prototype.slice.call(passClone.querySelectorAll('*')));
+          sourceElements.forEach(function (source, index) {
+            var computed = window.getComputedStyle(source);
+            for (var i = 0; i < computed.length; i++) {
+              var property = computed.item(i);
+              if (property.indexOf('animation') === 0 || property.indexOf('transition') === 0 || property === 'transform' || property === 'opacity') continue;
+              cloneElements[index].style.setProperty(property, computed.getPropertyValue(property));
+            }
+          });
+
+          var passCode = document.getElementById('preview-pass-id').textContent.replace(/[^A-Z0-9-]/gi, '-');
+          var documentMarkup = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ADITYA-X1 Mission Pass</title><style>body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;background:#101014;color:#fff;font-family:Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact} @media print{body{padding:0}}</style></head><body>' + passClone.outerHTML + '</body></html>';
+          var fileUrl = URL.createObjectURL(new Blob([documentMarkup], { type: 'text/html' }));
+          var downloadLink = document.createElement('a');
+          downloadLink.href = fileUrl;
+          downloadLink.download = 'ADITYA-X1-Mission-Pass-' + passCode + '.html';
+          document.body.appendChild(downloadLink);
+          downloadLink.click();
+          downloadLink.remove();
+          window.setTimeout(function () { URL.revokeObjectURL(fileUrl); }, 1000);
+        });
+
+        document.getElementById('generate-another-pass').addEventListener('click', restoreRegistration);
+      }
+    })();
+  </script>
+
+  <script type="module">
+    (async function () {
+      var panel = document.getElementById('rocket-interactive-panel');
+      if (!panel) return;
+
+      var THREE_MODULE_URL = 'https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js';
+      var VISION_MODULE_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20/vision_bundle.mjs';
+      var VISION_WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.20/wasm';
+      var HAND_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+      var canvasHost = document.getElementById('rocket-model-canvas');
+      var renderBadge = document.getElementById('rocket-render-badge');
+      var renderStatus = document.getElementById('rocket-render-status');
+      var statusText = document.getElementById('gesture-control-status');
+      var trackingIndicator = document.getElementById('tracking-indicator');
+      var gestureIndicator = document.getElementById('gesture-indicator');
+      var trackingState = document.getElementById('tracking-state');
+      var gestureState = document.getElementById('gesture-state');
+      var activateButton = document.getElementById('activate-gesture-control');
+      var deactivateButton = document.getElementById('deactivate-gesture-control');
+      var resetButton = document.getElementById('reset-rocket-orientation');
+      var zoomInButton = document.getElementById('rocket-zoom-in');
+      var zoomOutButton = document.getElementById('rocket-zoom-out');
+      var componentStatus = document.getElementById('systems-component-status');
+      var componentButtons = document.querySelectorAll('[data-model-component]');
+      var cameraPreview = document.getElementById('gesture-camera-preview');
+      var video = document.getElementById('gesture-camera-video');
+      var sensitivityInput = document.getElementById('gesture-sensitivity');
+      var sensitivityOutput = document.getElementById('gesture-sensitivity-value');
+      var yawReadout = document.getElementById('rocket-yaw-readout');
+      var pitchReadout = document.getElementById('rocket-pitch-readout');
+      var rollReadout = document.getElementById('rocket-roll-readout');
+      var setControlStatus = function (message) {
+        if (statusText.textContent !== message) statusText.textContent = message;
+      };
+
+      try {
+        var THREE = await import(THREE_MODULE_URL);
+        initializeViewer(THREE);
+      } catch (error) {
+        renderBadge.textContent = '3D VIEWER UNAVAILABLE';
+        renderStatus.textContent = 'The interactive 3D model could not load. The reference schematic remains available below.';
+        renderStatus.hidden = false;
+        activateButton.disabled = true;
+        setControlStatus('3D viewer unavailable. Use the reference schematic below or reload when online.');
+        console.error('ADITYA-X1 3D viewer initialization failed:', error);
+      }
+
+      function initializeViewer(THREE) {
+        var scene = new THREE.Scene();
+        var camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+        camera.position.set(13.5, 5.2, 17);
+        camera.lookAt(0, 0, 0);
+
+        var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.05;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.domElement.tabIndex = 0;
+        renderer.domElement.setAttribute('role', 'application');
+        renderer.domElement.setAttribute('aria-label', 'Interactive 3D ADITYA-X1 conceptual rocket. Drag or use arrow keys to rotate; Q and E roll.');
+        canvasHost.replaceChildren(renderer.domElement);
+
+        scene.add(new THREE.HemisphereLight(0xe4edf4, 0x25201d, 2.0));
+        var keyLight = new THREE.DirectionalLight(0xfff0d7, 3.0);
+        keyLight.position.set(8, 12, 10);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        scene.add(keyLight);
+
+        var rimLight = new THREE.DirectionalLight(0x9db8ce, 1.7);
+        rimLight.position.set(-8, 5, -7);
+        scene.add(rimLight);
+
+        var engineLight = new THREE.PointLight(0xf47724, 1.3, 10);
+        engineLight.position.set(0, -5.2, 2);
+        scene.add(engineLight);
+
+        var floor = new THREE.Mesh(
+          new THREE.CircleGeometry(2.9, 64),
+          new THREE.MeshStandardMaterial({ color: 0x25201d, metalness: 0.45, roughness: 0.56 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -6.72;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        var model = createRocketModel(THREE);
+        scene.add(model);
+
+        var goalAngles = { pitch: -0.08, yaw: 0.34, roll: 0 };
+        var defaultCameraPosition = camera.position.clone();
+        var cameraDistance = defaultCameraPosition.length();
+        var goalQuaternion = new THREE.Quaternion();
+        var yawQuaternion = new THREE.Quaternion();
+        var pitchQuaternion = new THREE.Quaternion();
+        var rollQuaternion = new THREE.Quaternion();
+        var worldYawAxis = new THREE.Vector3(0, 1, 0);
+        var worldPitchAxis = new THREE.Vector3(1, 0, 0);
+        var rocketLongitudinalAxis = new THREE.Vector3(0, 1, 0);
+        function updateGoalOrientation() {
+          yawQuaternion.setFromAxisAngle(worldYawAxis, goalAngles.yaw);
+          pitchQuaternion.setFromAxisAngle(worldPitchAxis, goalAngles.pitch);
+          rollQuaternion.setFromAxisAngle(rocketLongitudinalAxis, goalAngles.roll);
+          goalQuaternion.copy(yawQuaternion).multiply(pitchQuaternion).multiply(rollQuaternion);
+        }
+        updateGoalOrientation();
+        model.quaternion.copy(goalQuaternion);
+        renderBadge.textContent = 'WEBGL // CONCEPT MODEL';
+        renderStatus.hidden = true;
+        setControlStatus('3D model ready. Mouse/touch controls are active; activate the camera for hand tracking.');
+
+        function resizeRenderer() {
+          var rect = canvasHost.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          renderer.setSize(rect.width, rect.height, false);
+          camera.aspect = rect.width / rect.height;
+          camera.updateProjectionMatrix();
+        }
+
+        if (window.ResizeObserver) {
+          new ResizeObserver(resizeRenderer).observe(canvasHost);
+        } else {
+          window.addEventListener('resize', resizeRenderer);
+        }
+        resizeRenderer();
+
+        var lastReadoutAt = 0;
+        renderer.setAnimationLoop(function (time) {
+          var damping = 0.12;
+          model.quaternion.slerp(goalQuaternion, damping);
+          renderer.render(scene, camera);
+
+          if (time - lastReadoutAt > 120) {
+            yawReadout.textContent = formatAngle(goalAngles.yaw);
+            pitchReadout.textContent = formatAngle(goalAngles.pitch);
+            rollReadout.textContent = formatAngle(goalAngles.roll);
+            lastReadoutAt = time;
+          }
+        });
+
+        var dragState = null;
+        renderer.domElement.addEventListener('pointerdown', function (event) {
+          if (event.button !== undefined && event.button !== 0) return;
+          dragState = { x: event.clientX, y: event.clientY, shift: event.shiftKey };
+          renderer.domElement.setPointerCapture(event.pointerId);
+          renderer.domElement.focus({ preventScroll: true });
+        });
+        renderer.domElement.addEventListener('pointermove', function (event) {
+          if (!dragState) return;
+          var dx = event.clientX - dragState.x;
+          var dy = event.clientY - dragState.y;
+          dragState.x = event.clientX;
+          dragState.y = event.clientY;
+          if (event.shiftKey || dragState.shift) {
+            goalAngles.roll += dx * 0.012;
+          } else {
+            goalAngles.yaw += dx * 0.012;
+            goalAngles.pitch += dy * 0.012;
+          }
+          updateGoalOrientation();
+        });
+        function endDrag(event) {
+          dragState = null;
+          if (renderer.domElement.hasPointerCapture(event.pointerId)) {
+            renderer.domElement.releasePointerCapture(event.pointerId);
+          }
+        }
+        renderer.domElement.addEventListener('pointerup', endDrag);
+        renderer.domElement.addEventListener('pointercancel', endDrag);
+        renderer.domElement.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+        renderer.domElement.addEventListener('keydown', function (event) {
+          var step = event.shiftKey ? 0.3 : 0.12;
+          if (event.key === 'ArrowLeft') goalAngles.yaw -= step;
+          else if (event.key === 'ArrowRight') goalAngles.yaw += step;
+          else if (event.key === 'ArrowUp') goalAngles.pitch -= step;
+          else if (event.key === 'ArrowDown') goalAngles.pitch += step;
+          else if (event.key.toLowerCase() === 'q') goalAngles.roll -= step;
+          else if (event.key.toLowerCase() === 'e') goalAngles.roll += step;
+          else return;
+          updateGoalOrientation();
+          event.preventDefault();
+        });
+
+        resetButton.addEventListener('click', function () {
+          goalAngles.pitch = 0;
+          goalAngles.yaw = 0;
+          goalAngles.roll = 0;
+          updateGoalOrientation();
+          cameraDistance = defaultCameraPosition.length();
+          camera.position.copy(defaultCameraPosition);
+          camera.lookAt(0, 0, 0);
+          clearModelSelection();
+        });
+
+        zoomInButton.addEventListener('click', function () { changeCameraDistance(-1.5); });
+        zoomOutButton.addEventListener('click', function () { changeCameraDistance(1.5); });
+
+        function changeCameraDistance(amount) {
+          cameraDistance = Math.max(13, Math.min(34, cameraDistance + amount));
+          camera.position.copy(defaultCameraPosition).setLength(cameraDistance);
+          camera.lookAt(0, 0, 0);
+        }
+
+        function clearModelSelection() {
+          model.traverse(function (object) {
+            if (!object.isMesh || !object.userData.highlightMaterial) return;
+            object.material.dispose();
+            object.material = object.userData.originalMaterial;
+            object.userData.highlightMaterial = false;
+          });
+          componentButtons.forEach(function (button) { button.setAttribute('aria-pressed', 'false'); });
+          componentStatus.textContent = 'Select a component to highlight its conceptual model geometry.';
+        }
+
+        componentButtons.forEach(function (button) {
+          button.setAttribute('aria-pressed', 'false');
+          button.addEventListener('click', function () {
+            var component = button.getAttribute('data-model-component');
+            var componentLabels = {
+              nose: 'Nose cone',
+              payload: 'Payload and recovery bay',
+              avionics: 'Avionics and payload',
+              propulsion: 'Propulsion stage and fins'
+            };
+            model.traverse(function (object) {
+              if (!object.isMesh) return;
+              if (object.userData.highlightMaterial) {
+                object.material.dispose();
+                object.material = object.userData.originalMaterial;
+                object.userData.highlightMaterial = false;
+              }
+
+              var componentForMesh = object.userData.componentKey;
+              if (componentForMesh !== component) return;
+              object.userData.originalMaterial = object.material;
+              object.material = object.material.clone();
+              if (object.material.emissive) {
+                object.material.emissive.set(0xf47724);
+                object.material.emissiveIntensity = 0.48;
+              }
+              object.userData.highlightMaterial = true;
+            });
+            componentButtons.forEach(function (item) {
+              item.setAttribute('aria-pressed', String(item === button));
+            });
+            componentStatus.textContent = componentLabels[component] + ' highlighted on the conceptual model.';
+          });
+        });
+
+        sensitivityInput.addEventListener('input', function () {
+          sensitivityOutput.value = Number(sensitivityInput.value).toFixed(1) + '×';
+          sensitivityOutput.textContent = sensitivityOutput.value;
+        });
+
+        activateButton.addEventListener('click', startGestureControl);
+        deactivateButton.addEventListener('click', function () {
+          stopGestureControl('Camera off. Mouse, touch, and keyboard controls remain available.', true);
+        });
+        activateButton.disabled = false;
+
+        var cameraStream = null;
+        var handLandmarker = null;
+        var trackingFrame = 0;
+        var lastInferenceAt = 0;
+        var handPosition = null;
+        var wristAngle = null;
+        var trackingStarted = false;
+
+        async function startGestureControl() {
+          if (trackingStarted || activateButton.disabled) return;
+          activateButton.disabled = true;
+          setControlStatus('Requesting camera permission. Camera access starts only after your approval.');
+
+          try {
+            if (!window.isSecureContext) {
+              throw createNamedError('SecurityError', 'Camera access requires HTTPS or localhost.');
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+              throw createNamedError('NotSupportedError', 'This browser does not provide webcam access.');
+            }
+
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+              audio: false,
+              video: {
+                facingMode: 'user',
+                width: { ideal: 640 },
+                height: { ideal: 480 },
+                frameRate: { ideal: 24, max: 30 }
+              }
+            });
+            video.srcObject = cameraStream;
+            cameraPreview.hidden = false;
+            await video.play();
+            setControlStatus('Camera ready. Loading the on-device hand tracker…');
+
+            var vision = await import(VISION_MODULE_URL);
+            var files = await vision.FilesetResolver.forVisionTasks(VISION_WASM_URL);
+            var options = {
+              baseOptions: { modelAssetPath: HAND_MODEL_URL, delegate: 'GPU' },
+              runningMode: 'VIDEO',
+              numHands: 1,
+              minHandDetectionConfidence: 0.55,
+              minHandPresenceConfidence: 0.55,
+              minTrackingConfidence: 0.55
+            };
+
+            try {
+              handLandmarker = await vision.HandLandmarker.createFromOptions(files, options);
+            } catch (gpuError) {
+              setControlStatus('GPU hand tracking is unavailable. Starting the local CPU tracker…');
+              options.baseOptions.delegate = 'CPU';
+              handLandmarker = await vision.HandLandmarker.createFromOptions(files, options);
+            }
+
+            trackingStarted = true;
+            activateButton.hidden = true;
+            deactivateButton.hidden = false;
+            if (trackingIndicator) trackingIndicator.classList.add('is-live');
+            if (gestureIndicator) gestureIndicator.classList.add('is-live');
+            trackingState.textContent = 'WAITING FOR HAND';
+            gestureState.textContent = 'SHOW OPEN PALM';
+            setControlStatus('Live hand tracking active. Show an open palm to steer; close your fist to hold.');
+            trackingFrame = requestAnimationFrame(trackHandFrame);
+          } catch (error) {
+            stopGestureControl('', false);
+            setControlStatus(cameraErrorMessage(error));
+            trackingState.textContent = 'UNAVAILABLE';
+            gestureState.textContent = 'OFF';
+            console.error('ADITYA-X1 gesture control could not start:', error);
+          }
+        }
+
+        function trackHandFrame() {
+          if (!trackingStarted || !handLandmarker) return;
+          if (document.hidden) {
+            trackingFrame = window.setTimeout(trackHandFrame, 250);
+            return;
+          }
+
+          var now = performance.now();
+          if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && now - lastInferenceAt >= 64) {
+            lastInferenceAt = now;
+            try {
+              var result = handLandmarker.detectForVideo(video, now);
+              updateGestureFromLandmarks(result.landmarks && result.landmarks[0]);
+            } catch (error) {
+              stopGestureControl('Hand tracking stopped unexpectedly. You can try activating the camera again.');
+              console.error('ADITYA-X1 hand tracking failed:', error);
+              return;
+            }
+          }
+          trackingFrame = requestAnimationFrame(trackHandFrame);
+        }
+
+        function updateGestureFromLandmarks(landmarks) {
+          if (!landmarks || landmarks.length < 21) {
+            handPosition = null;
+            wristAngle = null;
+            trackingState.textContent = 'NO HAND';
+            gestureState.textContent = 'SHOW OPEN PALM';
+            if (gestureIndicator) {
+              gestureIndicator.classList.add('is-live');
+              gestureIndicator.classList.remove('is-paused');
+            }
+            return;
+          }
+
+          var extendedFingers = 0;
+          [[8, 6], [12, 10], [16, 14], [20, 18]].forEach(function (pair) {
+            var tipDistance = pointDistance(landmarks[pair[0]], landmarks[0]);
+            var jointDistance = pointDistance(landmarks[pair[1]], landmarks[0]);
+            if (tipDistance > jointDistance * 1.12 && tipDistance - jointDistance > 0.035) extendedFingers += 1;
+          });
+
+          if (extendedFingers <= 1) {
+            handPosition = null;
+            wristAngle = null;
+            trackingState.textContent = 'HAND DETECTED';
+            gestureState.textContent = 'HOLDING';
+            if (gestureIndicator) {
+              gestureIndicator.classList.add('is-paused');
+              gestureIndicator.classList.remove('is-live');
+            }
+            return;
+          }
+
+          if (extendedFingers < 3) {
+            handPosition = null;
+            wristAngle = null;
+            trackingState.textContent = 'HAND DETECTED';
+            gestureState.textContent = 'OPEN PALM TO STEER';
+            if (gestureIndicator) {
+              gestureIndicator.classList.add('is-live');
+              gestureIndicator.classList.remove('is-paused');
+            }
+            return;
+          }
+
+          trackingState.textContent = 'HAND DETECTED';
+          gestureState.textContent = 'STEERING';
+          if (gestureIndicator) {
+            gestureIndicator.classList.add('is-live');
+            gestureIndicator.classList.remove('is-paused');
+          }
+
+          var palmCenter = {
+            x: 1 - (landmarks[0].x + landmarks[9].x) / 2,
+            y: (landmarks[0].y + landmarks[9].y) / 2
+          };
+          var currentWristAngle = Math.atan2(
+            landmarks[17].y - landmarks[5].y,
+            (1 - landmarks[17].x) - (1 - landmarks[5].x)
+          );
+          if (!handPosition) {
+            handPosition = { x: palmCenter.x, y: palmCenter.y };
+            wristAngle = currentWristAngle;
+            return;
+          }
+
+          var previous = { x: handPosition.x, y: handPosition.y };
+          handPosition.x += (palmCenter.x - handPosition.x) * 0.36;
+          handPosition.y += (palmCenter.y - handPosition.y) * 0.36;
+          var sensitivity = Number(sensitivityInput.value);
+          var deltaX = handPosition.x - previous.x;
+          var deltaY = handPosition.y - previous.y;
+          if (Math.abs(deltaX) > 0.0007) goalAngles.yaw += deltaX * Math.PI * 2 * sensitivity;
+          if (Math.abs(deltaY) > 0.0007) goalAngles.pitch += deltaY * Math.PI * 2 * sensitivity;
+
+          var deltaWrist = currentWristAngle - wristAngle;
+          if (deltaWrist > Math.PI) deltaWrist -= Math.PI * 2;
+          if (deltaWrist < -Math.PI) deltaWrist += Math.PI * 2;
+          if (Math.abs(deltaWrist) > 0.006) goalAngles.roll -= deltaWrist * sensitivity;
+          wristAngle = currentWristAngle;
+          updateGoalOrientation();
+        }
+
+        function stopGestureControl(message, restoreFocus) {
+          trackingStarted = false;
+          if (trackingFrame) {
+            window.cancelAnimationFrame(trackingFrame);
+            window.clearTimeout(trackingFrame);
+            trackingFrame = 0;
+          }
+          if (cameraStream) {
+            cameraStream.getTracks().forEach(function (track) { track.stop(); });
+            cameraStream = null;
+          }
+          video.pause();
+          video.srcObject = null;
+          cameraPreview.hidden = true;
+          if (handLandmarker) {
+            handLandmarker.close();
+            handLandmarker = null;
+          }
+          handPosition = null;
+          wristAngle = null;
+          activateButton.hidden = false;
+          activateButton.disabled = false;
+          deactivateButton.hidden = true;
+          if (trackingIndicator) trackingIndicator.classList.remove('is-live', 'is-paused');
+          if (gestureIndicator) gestureIndicator.classList.remove('is-live', 'is-paused');
+          trackingState.textContent = 'STANDBY';
+          gestureState.textContent = 'OFF';
+          if (message) setControlStatus(message);
+          if (restoreFocus) activateButton.focus();
+        }
+
+        window.addEventListener('pagehide', function () {
+          stopGestureControl('', false);
+        });
+
+        function createRocketModel(THREE) {
+          var rocket = new THREE.Group();
+          rocket.name = 'ADITYA-X1 // replaceable conceptual model root';
+
+          var hull = new THREE.MeshStandardMaterial({ color: 0xc5cdd0, metalness: 0.76, roughness: 0.29 });
+          var paleHull = new THREE.MeshStandardMaterial({ color: 0xe7e9e5, metalness: 0.58, roughness: 0.32 });
+          var darkMetal = new THREE.MeshStandardMaterial({ color: 0x42494c, metalness: 0.72, roughness: 0.34 });
+          var deepMetal = new THREE.MeshStandardMaterial({ color: 0x202426, metalness: 0.66, roughness: 0.38 });
+          var orange = new THREE.MeshStandardMaterial({ color: 0xf47724, metalness: 0.46, roughness: 0.32 });
+          var amber = new THREE.MeshStandardMaterial({ color: 0xf4c16b, metalness: 0.62, roughness: 0.27 });
+          var glass = new THREE.MeshPhysicalMaterial({ color: 0x182b37, metalness: 0.38, roughness: 0.14, clearcoat: 0.9 });
+
+          function addMesh(geometry, material, x, y, z) {
+            var mesh = new THREE.Mesh(geometry, material);
+            mesh.position.set(x || 0, y || 0, z || 0);
+            mesh.userData.componentKey = mesh.position.y >= 4.2 ? 'nose'
+              : mesh.position.y >= 2 ? 'payload'
+                : mesh.position.y >= 0.2 ? 'avionics' : 'propulsion';
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            rocket.add(mesh);
+            return mesh;
+          }
+
+          function cylinder(radiusTop, radiusBottom, height, material, y, segments) {
+            return addMesh(new THREE.CylinderGeometry(radiusTop, radiusBottom, height, segments || 48, 1), material, 0, y, 0);
+          }
+
+          function ring(radius, y, material, thickness) {
+            var mesh = addMesh(new THREE.TorusGeometry(radius, thickness || 0.035, 8, 64), material, 0, y, 0);
+            mesh.rotation.x = Math.PI / 2;
+            return mesh;
+          }
+
+          cylinder(0.84, 0.84, 2.12, paleHull, 3.0);
+          cylinder(0.92, 0.92, 2.5, hull, 0.69);
+          cylinder(0.88, 0.88, 3.72, paleHull, -2.42);
+          cylinder(0.98, 0.91, 0.72, darkMetal, -4.64);
+          cylinder(0.44, 0.78, 1.42, deepMetal, -5.69);
+          cylinder(0.38, 0.44, 0.16, orange, -6.45);
+
+          addMesh(new THREE.CylinderGeometry(0.02, 0.84, 2.18, 48, 1), paleHull, 0, 5.15, 0);
+          cylinder(0.13, 0.13, 0.62, orange, 6.53, 24);
+          addMesh(new THREE.SphereGeometry(0.16, 24, 16), amber, 0, 6.85, 0);
+
+          ring(0.85, 4.07, orange, 0.032);
+          ring(0.93, 1.94, amber, 0.038);
+          ring(0.93, 1.76, darkMetal, 0.025);
+          ring(0.92, -0.56, orange, 0.034);
+          ring(0.90, -4.27, amber, 0.035);
+          ring(0.99, -4.98, orange, 0.04);
+          ring(0.54, -6.38, darkMetal, 0.025);
+
+          var finShape = new THREE.Shape();
+          finShape.moveTo(0.78, -3.58);
+          finShape.lineTo(1.12, -4.02);
+          finShape.lineTo(1.76, -5.02);
+          finShape.lineTo(1.08, -5.02);
+          finShape.lineTo(0.88, -4.48);
+          finShape.lineTo(0.78, -4.42);
+          finShape.closePath();
+          var finGeometry = new THREE.ExtrudeGeometry(finShape, {
+            depth: 0.13,
+            steps: 1,
+            bevelEnabled: true,
+            bevelSegments: 2,
+            bevelSize: 0.035,
+            bevelThickness: 0.035
+          });
+          for (var finIndex = 0; finIndex < 4; finIndex++) {
+            var fin = addMesh(finGeometry, finIndex % 2 ? darkMetal : hull, 0, 0, -0.065);
+            fin.rotation.y = finIndex * Math.PI / 2;
+          }
+
+          for (var portIndex = 0; portIndex < 4; portIndex++) {
+            var angle = portIndex * Math.PI / 2;
+            var port = addMesh(new THREE.CylinderGeometry(0.105, 0.105, 0.075, 24), glass,
+              Math.sin(angle) * 0.91, 0.98, Math.cos(angle) * 0.91);
+            port.rotation.x = Math.PI / 2;
+            port.rotation.y = angle;
+            var portRim = addMesh(new THREE.TorusGeometry(0.11, 0.018, 6, 24), amber,
+              Math.sin(angle) * 0.94, 0.98, Math.cos(angle) * 0.94);
+            portRim.rotation.x = Math.PI / 2;
+          }
+
+          var labelCanvas = document.createElement('canvas');
+          labelCanvas.width = 512;
+          labelCanvas.height = 128;
+          var context = labelCanvas.getContext('2d');
+          context.fillStyle = '#25201d';
+          context.fillRect(0, 0, labelCanvas.width, labelCanvas.height);
+          context.fillStyle = '#f4c16b';
+          context.font = '600 52px Arial, sans-serif';
+          context.fillText('ADITYA-X1', 18, 76);
+          context.fillStyle = '#f47724';
+          context.fillRect(18, 92, 476, 6);
+          var labelTexture = new THREE.CanvasTexture(labelCanvas);
+          labelTexture.colorSpace = THREE.SRGBColorSpace;
+          var label = addMesh(
+            new THREE.PlaneGeometry(1.22, 0.31),
+            new THREE.MeshStandardMaterial({ map: labelTexture, metalness: 0.28, roughness: 0.42, side: THREE.DoubleSide }),
+            0, -2.47, 0.895
+          );
+          label.name = 'ADITYA-X1 replaceable decal';
+
+          var instrumentBand = cylinder(0.93, 0.93, 0.36, deepMetal, 1.9);
+          instrumentBand.name = 'Avionics bay';
+          var recoveryBand = cylinder(0.855, 0.855, 0.22, orange, 3.92);
+          recoveryBand.name = 'Recovery bay marker';
+
+          rocket.traverse(function (object) {
+            if (object.isMesh) {
+              object.castShadow = true;
+              object.receiveShadow = true;
+            }
+          });
+          return rocket;
+        }
+      }
+
+      function formatAngle(radians) {
+        var degrees = Math.round(radians * 180 / Math.PI);
+        return String((degrees % 360 + 360) % 360).padStart(3, '0') + '°';
+      }
+
+      function pointDistance(first, second) {
+        return Math.hypot(first.x - second.x, first.y - second.y);
+      }
+
+      function createNamedError(name, message) {
+        var error = new Error(message);
+        error.name = name;
+        return error;
+      }
+
+      function cameraErrorMessage(error) {
+        if (error && (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError')) {
+          return 'Camera permission was denied. Allow webcam access in your browser settings, then try again.';
+        }
+        if (error && error.name === 'NotFoundError') {
+          return 'No camera was found. Connect a webcam or use mouse, touch, and keyboard controls.';
+        }
+        if (error && error.name === 'NotReadableError') {
+          return 'The camera is busy in another app. Close that app and try again.';
+        }
+        if (error && error.name === 'SecurityError') {
+          return error.message || 'Camera access requires HTTPS or localhost.';
+        }
+        var detail = error && error.message ? ' ' + error.message : '';
+        return 'Gesture control could not start.' + detail + ' Mouse, touch, and keyboard controls remain available.';
+      }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var training = document.getElementById('training');
+      var gallery = document.getElementById('gallery');
+      if (!training && !gallery) return;
+
+      var featured = document.getElementById('training-featured');
+      var featuredImage = featured && featured.querySelector('.training-featured-image');
+      if (featuredImage) {
+        featuredImage.addEventListener('error', function () {
+          featured.classList.add('is-unavailable');
+        });
+        if (featuredImage.complete && featuredImage.naturalWidth === 0) {
+          featured.classList.add('is-unavailable');
+        }
+      }
+
+      var track = document.getElementById('training-gallery-track');
+      var prev = document.getElementById('gallery-prev');
+      var next = document.getElementById('gallery-next');
+      var viewMore = document.getElementById('gallery-view-more');
+      var lightbox = document.getElementById('training-gallery-lightbox');
+      var lightboxImage = document.getElementById('lightbox-image');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+      var lightboxClose = document.getElementById('lightbox-close');
+      var lastGalleryFocus = null;
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function scrollGallery(direction) {
+        if (!track) return;
+        var item = track.querySelector('.gallery-item');
+        var distance = item ? item.getBoundingClientRect().width + 12 : track.clientWidth * 0.8;
+        track.scrollBy({ left: distance * direction, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+
+      if (prev) prev.addEventListener('click', function () { scrollGallery(-1); });
+      if (next) next.addEventListener('click', function () { scrollGallery(1); });
+      if (viewMore) viewMore.addEventListener('click', function () {
+        if (!track) return;
+        track.scrollTo({ left: track.scrollWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+        track.focus();
+      });
+
+      if (track) {
+        track.addEventListener('keydown', function (event) {
+          if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            scrollGallery(-1);
+          } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            scrollGallery(1);
+          }
+        });
+
+        track.querySelectorAll('.gallery-item').forEach(function (item) {
+          var image = item.querySelector('.gallery-image');
+          var caption = item.querySelector('.gallery-caption');
+          if (image) {
+            image.addEventListener('error', function () { item.classList.add('is-unavailable'); });
+            if (image.complete && image.naturalWidth === 0) item.classList.add('is-unavailable');
+          }
+          item.addEventListener('click', function () {
+            if (!lightbox || item.classList.contains('is-unavailable')) return;
+            lastGalleryFocus = item;
+            lightboxImage.src = item.dataset.gallerySrc || image.src;
+            lightboxImage.alt = image ? image.alt : caption.textContent;
+            lightboxCaption.textContent = caption ? caption.textContent : '';
+            lightbox.classList.add('is-open');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            lightboxClose.focus();
+          });
+        });
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxImage.removeAttribute('src');
+        document.body.style.overflow = '';
+        if (lastGalleryFocus) lastGalleryFocus.focus();
+      }
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', function (event) {
+          if (event.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (event) {
+        if (!lightbox || !lightbox.classList.contains('is-open')) return;
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          scrollGallery(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          scrollGallery(1);
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var overview = document.getElementById('overview');
+      if (!overview || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var revealItems = overview.querySelectorAll('[data-overview-reveal]');
+      if (!revealItems.length) return;
+
+      overview.classList.add('is-reveal-ready');
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+      revealItems.forEach(function (item) { observer.observe(item); });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var leadership = document.getElementById('leadership');
+      if (!leadership || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var revealItems = leadership.querySelectorAll('[data-leadership-reveal]');
+      if (!revealItems.length) return;
+
+      leadership.classList.add('is-reveal-ready');
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -24px 0px' });
+
+      revealItems.forEach(function (item) { observer.observe(item); });
+    })();
+  </script>
+
+</body></html>
